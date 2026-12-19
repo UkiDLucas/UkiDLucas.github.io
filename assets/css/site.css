@@ -24,9 +24,9 @@ a { color: inherit; }
 .hero .tagline { position: absolute; top: .9rem; left: 1.4rem; margin: 0; font-size: .95rem; text-shadow: var(--glow); z-index: 1; }
 .hero .sections { position: absolute; top: .9rem; right: 1.4rem; font-size: .95rem; line-height: 1.7; text-shadow: var(--glow); z-index: 1; }
 .hero .scroll { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 1; }
-.vision { max-width: 40rem; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+.vision { max-width: 31em; margin: 0 auto; padding: 1rem 1.5rem 4rem; font-size: clamp(1.5rem, 1.4vw + .5rem, 2rem); line-height: 1.65; }
 h1, h2 { font-weight: 400; font-style: italic; color: var(--ink-soft); line-height: 1.3; }
-.vision h2 { font-size: 1.6rem; margin: 2.5rem 0 .75rem; }
+.vision h2 { font-size: 1.4em; margin: 2em 0 .6em; }
 
 /* Inner pages: the painting stays still and a sheet of fog-edged ivory scrolls over it */
 .painting { position: fixed; inset: 0; z-index: -1; background: url("../Orchard-Lamb.webp") 61% center / cover no-repeat; }
@@ -54,6 +54,8 @@ footer a { text-decoration: none; }
 
 @media (max-width: 40rem) {
   body { font-size: 17px; }
+  .vision { font-size: 1.3rem; }
+  .vision h2 { font-size: 1.35em; }
   .hero { background-position: 61% center; }
   .hero .tagline { left: 0; right: 0; text-align: center; font-size: .8rem; top: .7rem; }
   .hero .sections { left: 0; right: 0; justify-content: center; top: 2.1rem; font-size: .85rem; }
