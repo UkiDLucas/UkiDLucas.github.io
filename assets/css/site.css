@@ -1,0 +1,62 @@
+:root {
+  --paper: #fbf9f5;
+  --ink: #4b4a3c;
+  --ink-soft: #5f6650;
+  --ink-quiet: #6e6c5c;
+  --sand: #e6dfcf;
+  --sand-line: #cfc8b8;
+  --serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --glow: 0 0 12px rgba(253, 248, 236, .95);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.7 var(--serif); }
+a { color: inherit; }
+.quiet { font-style: italic; color: var(--ink-quiet); opacity: .85; }
+.sections { display: flex; gap: .55rem; font-style: italic; color: var(--ink-quiet); }
+.sections a { text-decoration: none; }
+.sections a:hover, .sections a[aria-current] { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sections span { opacity: .6; }
+
+/* Landing */
+.hero { position: relative; height: 100vh; min-height: 32rem; background: url("../Orchard-Lamb.webp") center / cover no-repeat; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 32%; background: linear-gradient(transparent, var(--paper)); pointer-events: none; }
+.hero .tagline { position: absolute; top: .9rem; left: 1.4rem; margin: 0; font-size: .95rem; text-shadow: var(--glow); z-index: 1; }
+.hero .sections { position: absolute; top: .9rem; right: 1.4rem; font-size: .95rem; line-height: 1.7; text-shadow: var(--glow); z-index: 1; }
+.hero .scroll { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 1; }
+.vision { max-width: 40rem; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
+h1, h2 { font-weight: 400; font-style: italic; color: var(--ink-soft); line-height: 1.3; }
+.vision h2 { font-size: 1.6rem; margin: 2.5rem 0 .75rem; }
+
+/* Inner pages: the painting stays still and a sheet of fog-edged ivory scrolls over it */
+.painting { position: fixed; inset: 0; z-index: -1; background: url("../Orchard-Lamb.webp") 61% center / cover no-repeat; }
+.inner .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; padding: .9rem 1.4rem; font-size: .95rem; text-shadow: var(--glow); }
+.inner .bar .home { text-decoration: none; }
+.sheet { margin-top: clamp(2rem, calc(64vh - 9rem), 58vh); padding: clamp(8rem, 36vh, 21rem) 11rem 0; background: rgba(251, 249, 245, .88);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.sheet h1 { font-size: 2.8rem; font-style: normal; font-weight: 500; color: var(--ink); margin: 0 0 .4rem; }
+.intro { max-width: 42rem; color: var(--ink-quiet); margin-bottom: 2.2rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.4rem 1.8rem; }
+.card h2 { font-size: 1.25rem; font-style: normal; font-weight: 500; color: var(--ink); margin: .2rem 0 .3rem; line-height: 1.3; }
+.card h2 a { text-decoration: none; }
+.card .excerpt { margin: 0; font-size: .95rem; color: #5b5a4c; }
+.date { font-size: .8rem; font-style: italic; color: var(--ink-quiet); margin: .7rem 0 0; }
+.video { aspect-ratio: 16 / 9; background: rgba(239, 233, 220, .9); border-radius: 4px; display: grid; place-items: center; color: var(--ink-quiet); font-style: italic; text-decoration: none; }
+.article { padding-left: max(11rem, calc(50% - 26rem)); padding-right: max(11rem, calc(50% - 26rem)); }
+.article .video.wide { margin: 1.5rem 0 .4rem; }
+.video { overflow: hidden; }
+.video img, .video iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+.card:hover .video img { filter: brightness(1.04); }
+.sheet footer.quiet { margin-top: 3rem; }
+
+footer.quiet { display: flex; justify-content: center; gap: .55rem; padding: 1.25rem; border-top: 1px solid #efe9dc; font-size: .85rem; }
+footer a { text-decoration: none; }
+
+@media (max-width: 40rem) {
+  body { font-size: 17px; }
+  .hero { background-position: 61% center; }
+  .hero .tagline { left: 0; right: 0; text-align: center; font-size: .8rem; top: .7rem; }
+  .hero .sections { left: 0; right: 0; justify-content: center; top: 2.1rem; font-size: .85rem; }
+  .sheet, .article { margin-top: clamp(2rem, calc(64vh - 9rem), 48vh); padding: clamp(8rem, 30vh, 11rem) 1.4rem 0; }
+  .inner .bar { flex-direction: column; align-items: center; }
+}
