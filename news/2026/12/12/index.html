@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily News, December 12, 2026 | AI Autonomous Robotics</title>
+  <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219083540">
+</head>
+<body class="inner">
+<div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
+<header class="bar">
+  <a class="home quiet" href="/">AI, Automation and Robotics for your permaculture orchards</a>
+  <nav class="sections" aria-label="Sections">
+  <a href="/permaculture/">Permaculture</a><span aria-hidden="true">|</span>
+  <a href="/news/">Daily News</a><span aria-hidden="true">|</span>
+  <a href="/technology/">Technology</a>
+</nav>
+
+</header>
+<main class="sheet article">
+  <p class="date">December 12, 2026</p>
+  <h1>Daily News, December 12, 2026</h1>
+  
+  <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/RmThqVqF-OM" title="Daily News, December 12, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=RmThqVqF-OM&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
+  
+  <div class="body">
+<p>Seven stories for people who build. OpenAI’s GPT-6.3 Astra hears audio and watches video directly, with no transcript in between, and its persistent mode can work on one task for more than a day. PAL Robotics walks its Kangaroo humanoid on sand and grass, and opens the simulation pipeline that trained it. A silver nanowire film 300 nanometers thick joins stretchable circuits with nothing but ethanol, and holds at 500 percent strain. An autonomous Black Hawk, with no pilot aboard, works with drones and ground crews against a simulated Texas wildfire. Blocking the STING pathway restores amyloid clearance in old mice, late in the disease. An open-source film scanner measures its own light with a 13-channel spectral sensor. And a deep-ocean contract shows that ship time, not the robot, limits ocean research.</p>
+
+<ul>
+  <li>0:00 GPT-6.3 Astra: direct audio and video, persistent mode</li>
+  <li>2:43 PAL Robotics Kangaroo and pal_mjlab</li>
+  <li>4:23 Stretchable anisotropic conductive film</li>
+  <li>6:16 Autonomous Black Hawk for wildfire response</li>
+  <li>8:11 STING, microglia and Alzheimer’s in mice</li>
+  <li>9:59 Spectrilux closed-loop film scanner light</li>
+  <li>11:40 Deep-ocean ROV research and ship time</li>
+  <li>12:58 Closing</li>
+</ul>
+
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Saturday, December 12, 2026.</p>
+
+<p>The first story is about a language model that perceives sound and video without converting them to text first. OpenAI released GPT-6.3 Astra on December 11, less than a month after GPT-6.2 Astra. It is rolling out in ChatGPT and Codex, and in the API under the name gpt-6.3-astra.</p>
+
+<p>Earlier systems usually turned speech into a transcript before the model saw it, and the tone, timing and background sound were lost on the way. GPT-6.3 Astra reads audio directly as tokens, the same way it reads text and images. It encodes video frames jointly, so a long video costs fewer tokens than processing each frame alone. OpenAI states that the model can go back and re-watch a few seconds of an hour-long video at a higher frame rate.</p>
+
+<p>The second feature is a persistent mode, available in Codex and the API. It gives a single request more time than the highest regular effort setting, and OpenAI says a task can run for hours, sometimes longer than a day. In internal tests a task was allowed up to 24 hours of compute. On a set of math research problems the persistent mode solved 78.5 percent, against 67.3 percent at the regular maximum setting.</p>
+
+<p>The independent benchmark firm Artificial Analysis scores the model at 64 on its Intelligence Index, one point behind Anthropic’s Claude Fable 5.2 at 65, with an edge in cost per task. It also measured a hallucination rate of 64 percent on its own factual test, 5 points worse than the predecessor, and the persistent mode costs about three times as much as the regular maximum setting. The price is $8 per million input tokens and $40 per million output tokens, and the rate doubles for requests longer than 272,000 input tokens.</p>
+
+<p>For a robotics engineer, direct audio and video input removes a stage from the perception pipeline. A transcript drops the sound of a motor that is about to fail, and a model that hears the sound itself can use it. A day-long run, however, is a planner, not a controller. The rule from yesterday’s episode still holds: the slow model sits above a fast loop that keeps the machine safe.</p>
+
+<hr />
+
+<p>The second story is about a humanoid robot that left the lab floor, and about the open software used to train it. PAL Robotics of Barcelona took its Kangaroo humanoid onto pavement, grass, dirt and sand, walking, jumping down and jogging with the team, with no mats or prepared surfaces. The company says the point is the platform, not the stunt.</p>
+
+<p>Kangaroo is about 1.6 meters tall and weighs 50 to 65 kilograms. Each leg has 6 degrees of freedom, driven by custom linear actuators with force sensors built in, so the leg length is controlled apart from the swing of the hip. The joints run closed-loop force control over an EtherCAT bus at 2 kilohertz, with an inertial measurement unit sampled at 1 kilohertz.</p>
+
+<p>PAL Robotics released pal_mjlab as open source, a pipeline to train and test walking and other behaviors for Kangaroo in simulation. It builds on MuJoCo, the physics simulator, and mjlab, a reinforcement learning framework on top of it. A research team can train a policy in simulation and run it on the real robot through the same models.</p>
+
+<p>The engineer’s lesson is about force. A walking policy trained in simulation fails on sand when the real ground pushes back differently than the simulated ground. Actuators that measure their own force let the controller feel that difference and correct for it, which is why outdoor tests on uneven ground are the honest test of a simulation pipeline.</p>
+
+<hr />
+
+<p>The third story is about joining stretchable circuits without heat or pressure. Researchers at RIKEN, Waseda University, the University of Osaka and the University of Tokyo made an anisotropic conductive film only 300 nanometers thick.</p>
+
+<p>An anisotropic conductive film is both a glue and a connector. It conducts electricity through its thickness, from one part to the part above it, but it insulates along its surface, so neighboring wires do not short. The team sprayed silver nanowires through a perforated mask, which left an array of disks 40 micrometers wide. They covered the disks with a stretchable polymer, styrene-ethylene-butylene-styrene. A network of nanowires bends with the polymer, where a solid metal disk would tear at its edge.</p>
+
+<p>To make a joint, the film is wetted with ethanol and placed between the two parts. As the ethanol evaporates, the film pulls tight against both surfaces. Two ordinary LEDs mounted on stretchable wiring stayed lit at 500 percent strain, and a connection made on a wrist held while the wrist bent again and again. The film passes almost seven times as much water vapor as a commercial medical adhesive film, which matters for a device worn on skin for days. The joint can also be peeled apart for repair.</p>
+
+<p>The limits are a slow bonding time and a process not yet ready for large production. For an engineer, the lesson is that in stretchable electronics the connection, not the part, is usually the weak point. The common anisotropic films in display manufacturing need heat and pressure, which a soft robot skin or a sensor on a person cannot take.</p>
+
+<hr />
+
+<p>The fourth story is about autonomous helicopters for wildfire response. At Texas A&amp;M University in Bryan, Texas, an autonomous Black Hawk helicopter worked with crewed airplanes, ground vehicles and drones to find and douse a simulated wildfire. The demonstration opened SAFER Texas, which stands for System Autonomy for Fire and Emergency Response, a project of nearly $60 million.</p>
+
+<p>The helicopter is the RUC-60 from Near Earth Autonomy, an optionally piloted UH-60L Black Hawk first developed for military resupply and casualty evacuation. Its autonomous pilot system, called Captain, flies with no pilot on board or at a remote station, while ground crews can watch the mission or give it a new task. During the exercise, drones mapped the area, found the fire, and shared one live picture of the scene with every aircraft and crew.</p>
+
+<p>The project covers five tasks: water drops, loads carried on a sling, shuttling people, casualty evacuation and aerial reconnaissance. Near Earth Autonomy plans to deliver two dedicated, optionally piloted helicopters for research in 2028. Texas recorded 38,000 wildfires that burned 2.45 million acres from 2021 through 2025.</p>
+
+<p>The reason is in the weather. Wind and smoke often keep crewed aircraft on the ground exactly when a fire grows fastest, because the risk to the pilot is too high. The engineer’s lesson is that the shared picture of the scene is the core of the system. Each aircraft can be autonomous on its own, but the mission works only when every machine and every crew acts on the same map.</p>
+
+<hr />
+
+<p>The fifth story is about Alzheimer’s disease and the brain’s own cleaning cells. A study in Nature from the New York Genome Center found that an inflammation pathway called cGAS-STING stops microglia from clearing amyloid beta. Microglia are the brain’s resident immune cells, and amyloid beta is the protein that forms the plaques of Alzheimer’s disease.</p>
+
+<p>The cGAS-STING pathway senses DNA in the wrong place in a cell, outside the nucleus, where it usually means a virus. With age the pathway reacts to the cell’s own DNA. The team measured gene activity in more than 700,000 cell nuclei from 100 mice of a strain that develops amyloid plaques. In old mice of that strain, the microglia changed more than any other cell type.</p>
+
+<p>The researchers then gave the mice a STING inhibitor three times a week, starting at 13 to 14 months of age, long after plaques and memory loss normally appear. At 17 to 18 months the treated mice remembered where objects had been, the plaques covered less tissue, and the microglia turned on the genes for clearing amyloid. In human microglia grown from stem cells, blocking STING restored the uptake of amyloid only when a second protein, MEF2C, was present.</p>
+
+<p>This is a result in mice and in cells in a dish, not yet in people. What makes it notable is the timing: many proposed Alzheimer’s treatments work only early in the disease, and this one worked late. It also gives a mechanism, inflammation that switches off the cell’s cleaning program, rather than only a correlation.</p>
+
+<hr />
+
+<p>The sixth story is a maker project, and a lesson in closing a control loop on light. Scanning color film negatives is harder than taking a photo of them, because the film base is orange. Under a plain white light, the camera’s blue channel receives too little light and adds noise, and software white balance cannot recover what the sensor never measured.</p>
+
+<p>The open-source project Spectrilux, by a builder named Szymon, controls the light itself. Its light panel carries 54 white LEDs and 48 RGB LEDs in a 6 by 9 centimeter matrix, dimmed by 11-bit PWM at 30 to 38 kilohertz so the camera sees no flicker. A separate probe at the film plane holds an ams OSRAM AS7343 spectral sensor with 13 optical channels. Both boards use an ESP32-S3 microcontroller, and the probe talks to the light panel wirelessly over ESP-NOW.</p>
+
+<p>The probe measures the light where the film sits and the panel adjusts each color until the measured white point converges. The firmware is under the GPL version 3, the hardware under the CERN open hardware license. Automatic film advance and an enclosure are the next steps.</p>
+
+<p>The engineer’s lesson reaches beyond photography. Measure the quantity you care about at the point where it matters, not at the source. A sensor at the film plane sees the result of aging LEDs, heat and the film itself, and the loop corrects all three at once.</p>
+
+<hr />
+
+<p>The seventh story is about access to the deep ocean. The marine operations company GMSO won a contract from NOAA Fisheries, the fisheries service of the National Oceanic and Atmospheric Administration, for deep-ocean research, with the U.S. Fish and Wildlife Service as a partner. The work includes biological sampling, collecting specimens with nets, measuring seamounts, and operating remotely operated vehicles down to 6,000 meters, nearly 20,000 feet.</p>
+
+<p>GMSO provides a 144-foot research vessel, the launch and recovery of the remotely operated vehicle, the crew and the mission planning. Its founder, a retired NOAA commander, led a government study which found that only 11 to 15 percent of NOAA’s yearly requests for ship time are filled. The company plans a network of more than 100 smaller research vessels.</p>
+
+<p>For an engineer who builds ocean robots, this number explains the field. The vehicle is rarely the bottleneck. The ship that carries it, launches it and recovers it is, and a robot that can work from a smaller vessel reaches far more of the ocean.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+  <li>
+    <p>The Decoder:</p>
+
+    <p><a href="https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode/">https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode/</a></p>
+  </li>
+  <li>
+    <p>OpenAI:</p>
+
+    <p><a href="https://openai.com/de-DE/index/introducing-gpt-6-3-astra/">https://openai.com/de-DE/index/introducing-gpt-6-3-astra/</a></p>
+  </li>
+  <li>
+    <p>IEEE Spectrum:</p>
+
+    <p><a href="https://spectrum.ieee.org/video-friday-pal-robotics-kangaroo">https://spectrum.ieee.org/video-friday-pal-robotics-kangaroo</a></p>
+  </li>
+  <li>
+    <p>PAL Robotics:</p>
+
+    <p><a href="https://pal-robotics.com/robot/kangaroo/">https://pal-robotics.com/robot/kangaroo/</a></p>
+  </li>
+  <li>
+    <p>Hackster News:</p>
+
+    <p><a href="https://www.hackster.io/news/a-flexible-approach-to-electrical-connections-5e7e47008ca2">https://www.hackster.io/news/a-flexible-approach-to-electrical-connections-5e7e47008ca2</a></p>
+  </li>
+  <li>
+    <p>FLYING Magazine:</p>
+
+    <p><a href="https://www.flyingmag.com/autonomous-helicopter-drones-firefighting-texas/">https://www.flyingmag.com/autonomous-helicopter-drones-firefighting-texas/</a></p>
+  </li>
+  <li>
+    <p>DroneLife:</p>
+
+    <p><a href="https://dronelife.com/2026/12/11/autonomous-firefighting-helicopters-texas-am-near-earth/">https://dronelife.com/2026/12/11/autonomous-firefighting-helicopters-texas-am-near-earth/</a></p>
+  </li>
+  <li>
+    <p>Texas A&amp;M University System:</p>
+
+    <p><a href="https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/">https://tamus.edu/news/2026/12/09/texas-am-system-demonstrates-autonomous-wildfire-fighting-technology-for-more-than-200-firefighters-and-partners/</a></p>
+  </li>
+  <li>
+    <p>Lifespan.io:</p>
+
+    <p><a href="https://lifespan.io/blocking-inflammation-improves-amyloid-clearance-in-mice/">https://lifespan.io/blocking-inflammation-improves-amyloid-clearance-in-mice/</a></p>
+  </li>
+  <li>
+    <p>Nature:</p>
+
+    <p><a href="https://www.nature.com/articles/s41586-026-11362-1">https://www.nature.com/articles/s41586-026-11362-1</a></p>
+  </li>
+  <li>
+    <p>Hackaday:</p>
+
+    <p><a href="https://hackaday.com/2026/12/12/scanning-film-negatives-starts-with-tight-color-control/">https://hackaday.com/2026/12/12/scanning-film-negatives-starts-with-tight-color-control/</a></p>
+  </li>
+  <li>
+    <p>Spectrilux:</p>
+
+    <p><a href="https://github.com/BOBSONIC-LAB/Spectrilux">https://github.com/BOBSONIC-LAB/Spectrilux</a></p>
+  </li>
+  <li>
+    <p>Ocean News and Technology:</p>
+
+    <p><a href="https://oceannews.com/news/science-technology/gmso-secures-noaa-fisheries-contract-for-deep-ocean-rov-operations/">https://oceannews.com/news/science-technology/gmso-secures-noaa-fisheries-contract-for-deep-ocean-rov-operations/</a></p>
+  </li>
+</ul>
+
+</div>
+  <footer class="quiet">© 2026 Uki D. Lucas<span aria-hidden="true">|</span><a href="/contact/">Contact us and Subscribe</a></footer>
+
+</main>
+<script src="/assets/js/fog.js" defer></script>
+
+</body>
+</html>

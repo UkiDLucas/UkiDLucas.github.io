@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily News, December 11, 2026 | AI Autonomous Robotics</title>
+  <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219083540">
+</head>
+<body class="inner">
+<div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
+<header class="bar">
+  <a class="home quiet" href="/">AI, Automation and Robotics for your permaculture orchards</a>
+  <nav class="sections" aria-label="Sections">
+  <a href="/permaculture/">Permaculture</a><span aria-hidden="true">|</span>
+  <a href="/news/">Daily News</a><span aria-hidden="true">|</span>
+  <a href="/technology/">Technology</a>
+</nav>
+
+</header>
+<main class="sheet article">
+  <p class="date">December 11, 2026</p>
+  <h1>Daily News, December 11, 2026</h1>
+  
+  <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/HhUt9ioO5QU" title="Daily News, December 11, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=HhUt9ioO5QU&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
+  
+  <div class="body">
+<p>A language model operates a robot arm with no task training, and the arm’s overheating motor teaches a design rule. Alibaba releases Qwen4-35B-A3B, its first open-weight Qwen4. China shows an armored humanoid and restricts exports of legged robots from December 29. Silencing one gene preserves hearing in mice. And a rocket flight computer fits on 16 by 13.6 millimeters.</p>
+
+<ul>
+  <li>0:00 A Claude agent drives a robot arm</li>
+  <li>2:15 Qwen4-35B-A3B open weights</li>
+  <li>4:26 China’s humanoid soldier and legged robot export controls</li>
+  <li>6:17 Hspa13 and age-related hearing loss</li>
+  <li>7:44 AstroNav Nano rocket flight computer</li>
+  <li>9:18 Closing</li>
+</ul>
+
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Friday, December 11, 2026.</p>
+
+<p>The first story is about a robot arm that is controlled by a general language model instead of a trained robot policy. The robotics developer Nikodem Bartnik connected an agent running Claude Opus 5.5 to a reBot B601RS arm. He did not train the arm for any task. The agent received tools to see through cameras and to move the arm, and it decided how to do each task itself.</p>
+
+<p>Bartnik first tested the agent in NVIDIA Isaac Sim, a robot simulator, through the same interface the real arm uses. In simulation the agent stacked cubes and sorted objects into edible and inedible. Asked to stand up fallen dominoes, it used other bricks as tools, because its gripper could not do the job alone.</p>
+
+<p>The real arm is driven from an NVIDIA Jetson board, with one camera on the workspace and one near the gripper. The agent calibrated the cameras itself in about 25 minutes, using a printed grid that lay on the desk. It then sorted colored bricks into bins and arranged Scrabble tiles into a word of its own choice. A new task required only a new sentence.</p>
+
+<p>The limits are speed, cost and heat. Complex tasks took more than 40 minutes and several dollars in API charges, and the agent could not reason about the folds of a towel. While the agent was thinking, the arm stayed extended, and one motor overheated and shut down. The fix was a rest position that the arm takes during long reasoning.</p>
+
+<p>The common method today is different. A vision-language-action model is trained on many human demonstrations and runs fast, but it knows only the tasks it was trained on. A general language model needs no demonstrations, but it plans in minutes, not milliseconds. The overheating motor shows the design rule for such a system: a slow planner must sit above a fast controller that keeps the hardware in a safe state while the planner works.</p>
+
+<hr />
+
+<p>The second story is about open models that run on a desk computer. Alibaba released the weights of Qwen4-35B-A3B last week, the first model of the Qwen4 family with open weights, under the Apache 2.0 license. The larger Qwen4-Max, released on November 16, remains available only through Alibaba’s service.</p>
+
+<p>The model is a mixture of experts. It has 35 billion parameters in total, but only about 3 billion are active for each token. It reads up to one million tokens of context, about four times the 262,144 tokens of its predecessor, Qwen3.8-Flash-Next. Alibaba states that it outperforms the dense Qwen3.8-27B and matches Qwen3.8-Flash-Next, a model about three times its size. These are Alibaba’s claims, and independent benchmark numbers are not yet published.</p>
+
+<p>The technology site heise measured about 70 tokens per second of generation on an Apple M2 Ultra, and about 1,200 tokens per second when reading the prompt. An NVIDIA RTX 5090 is about three times faster. Builds exist in GGUF format for llama.cpp and in MLX format for Apple silicon. heise also reports two faults: Chinese characters sometimes appear in English answers, and the default reasoning setting, high, spends many tokens. A setting called reasoning effort selects one of four levels.</p>
+
+<p>For an engineer, a mixture of experts separates two numbers. The active parameters set the speed, so the model generates text like a 3-billion-parameter model. The total parameters set the memory, so the model still needs all 35 billion in memory. The 4-bit MLX build is about 32 gigabytes, which fits a Mac with 64 gigabytes of unified memory.</p>
+
+<hr />
+
+<p>The third story is about humanoid robots in China, and about Chinese export rules for legged robots. At Airshow China in Zhuhai this week, the state-owned weapons maker Norinco showed an armored humanoid robot. It saluted a visiting Russian official and dropped to the ground to crawl. A Norinco representative said the robot is still some way from battlefield use, and gave no date.</p>
+
+<p>Analysts quoted by Reuters agree. Sunny Cheung of the Jamestown Foundation said that researchers of the People’s Liberation Army expect five to ten years before humanoids take limited support roles. Until then, he said, the army will rely on drones and four-legged robots, and Norinco displayed one, the Robotic Wolf, beside the humanoid. Sam Bresnick of Georgetown University’s Center for Security and Emerging Technology said military humanoids are most likely operated by people or only partly autonomous, and are used today for logistics and engineering work. He said the capability gap between American and Chinese robots is small, but China can build many more.</p>
+
+<p>The second fact matters more to engineers outside China. From December 29, China will require export controls on certain types of legged robots. The state newspaper Global Times gives the reason that some of these robots lack a clear boundary between civilian and military use. The reports do not list which models are covered. Chinese makers such as Unitree supply many of the low-cost quadrupeds used in university labs and in industrial inspection, so buyers abroad should expect export licenses, longer delivery times, or both.</p>
+
+<hr />
+
+<p>The fourth story is about aging, and about one gene that destroys hearing in mice. Researchers report in the journal Aging Cell that the protein Hspa13 harms two kinds of cells in the inner ear. The first kind is the hair cells, which turn sound into electrical signals. The second is the spiral ganglion neurons, which carry those signals to the brain.</p>
+
+<p>The team studied DBA/2J, a strain of mice that loses high-frequency hearing early in life. By eight weeks of age, these mice lose both kinds of cells. Their inner ears produce far more Hspa13 than those of the common laboratory strain, and the cells show markers of stress and of programmed cell death. When the researchers silenced Hspa13 in young mice with an adeno-associated virus, a common carrier for gene therapy, the treated mice still heard high-frequency sounds that untreated mice could not.</p>
+
+<p>The result is early. It holds in one strain of mice that loses hearing quickly, not yet in ordinary mice or in people, and Hspa13 has other functions in the body. The method is the lasting part: a virus delivers a silencing instruction to a specific tissue, and the same delivery method is already approved for some genetic eye and muscle diseases.</p>
+
+<hr />
+
+<p>The fifth story is about a flight computer for model rockets, and it is a small lesson in sensor fusion. The AstroNav Nano, an open-source board by the developer YoupSpace, measures 16 by 13.6 millimeters. It carries a Raspberry Pi RP2350A microcontroller, an ICM-45686 inertial measurement unit, a BMP581 barometer and 2 megabytes of flash memory. Its documentation claims it is the smallest model rocket controller in the world.</p>
+
+<p>The board combines two sensors because each one fails alone. The barometer measures altitude from air pressure, but the air flowing past a fast rocket disturbs the pressure reading. The inertial unit measures acceleration and rotation, but its altitude estimate drifts over time. Combined, they identify each phase of the flight, including the highest point, where the board releases the parachute at an altitude the builder sets in the Mission Control software.</p>
+
+<p>The board records 20 samples per second into RAM during flight. It writes them to flash only after it detects that the rocket has landed and stopped moving. Writing to flash is slow, so this order keeps the sampling steady while the rocket moves. The same pattern, a fast buffer in memory and a slow write after the event, appears in drone flight recorders and in industrial data loggers.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+  <li>
+    <p>Hackster News:</p>
+
+    <p><a href="https://www.hackster.io/news/giving-claude-a-robotic-arm-f7e240fa9de3">https://www.hackster.io/news/giving-claude-a-robotic-arm-f7e240fa9de3</a></p>
+  </li>
+  <li>
+    <p>heise:</p>
+
+    <p><a href="https://www.heise.de/en/news/Qwen4-opens-up-Alibaba-releases-model-with-open-weights-11549776.html">https://www.heise.de/en/news/Qwen4-opens-up-Alibaba-releases-model-with-open-weights-11549776.html</a></p>
+  </li>
+  <li>
+    <p>Reuters, via Dawn:</p>
+
+    <p><a href="https://www.dawn.com/news/2050316/humanoid-robot-soldier-wows-china-air-show-but-combat-use-may-be-years-away">https://www.dawn.com/news/2050316/humanoid-robot-soldier-wows-china-air-show-but-combat-use-may-be-years-away</a></p>
+  </li>
+  <li>
+    <p>Lifespan.io:</p>
+
+    <p><a href="https://lifespan.io/a-promising-target-for-preserving-hearing/">https://lifespan.io/a-promising-target-for-preserving-hearing/</a></p>
+  </li>
+  <li>
+    <p>Aging Cell:</p>
+
+    <p><a href="https://onlinelibrary.wiley.com/doi/10.1111/acel.70866">https://onlinelibrary.wiley.com/doi/10.1111/acel.70866</a></p>
+  </li>
+  <li>
+    <p>Hackaday:</p>
+
+    <p><a href="https://hackaday.com/2026/12/10/astronav-puts-rp2350-in-the-nose-of-a-rocket/">https://hackaday.com/2026/12/10/astronav-puts-rp2350-in-the-nose-of-a-rocket/</a></p>
+  </li>
+  <li>
+    <p>AstroNav Nano:</p>
+
+    <p><a href="https://github.com/YoupSpace/AstroNav-Nano">https://github.com/YoupSpace/AstroNav-Nano</a></p>
+  </li>
+</ul>
+
+</div>
+  <footer class="quiet">© 2026 Uki D. Lucas<span aria-hidden="true">|</span><a href="/contact/">Contact us and Subscribe</a></footer>
+
+</main>
+<script src="/assets/js/fog.js" defer></script>
+
+</body>
+</html>

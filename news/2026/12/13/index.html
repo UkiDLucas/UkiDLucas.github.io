@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily News, December 13, 2026 | AI Autonomous Robotics</title>
+  <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219083540">
+</head>
+<body class="inner">
+<div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
+<header class="bar">
+  <a class="home quiet" href="/">AI, Automation and Robotics for your permaculture orchards</a>
+  <nav class="sections" aria-label="Sections">
+  <a href="/permaculture/">Permaculture</a><span aria-hidden="true">|</span>
+  <a href="/news/">Daily News</a><span aria-hidden="true">|</span>
+  <a href="/technology/">Technology</a>
+</nav>
+
+</header>
+<main class="sheet article">
+  <p class="date">December 13, 2026</p>
+  <h1>Daily News, December 13, 2026</h1>
+  
+  <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/FcE1mACnT5M" title="Daily News, December 13, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=FcE1mACnT5M&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
+  
+  <div class="body">
+<p>Seven stories for people who build. Researchers at Stanford and Northeastern organize a team of AI agents by principles from management research, and it solves 78 percent of hard math problems against 35 percent for agents working alone. ROBOTIS teaches a two-armed robot to drive screws by training a small network on top of a frozen NVIDIA GR00T model. MicroLEDs 18 micrometers wide solder themselves into place at 12,000 per minute. 1HMX simulates the human body to multiply training data for humanoid robots. China’s Tianwen-2 collects a sample from a 20 meter asteroid. A tool-changing 3D printer electroplates copper traces. And a custom solid-state drive revives a pocket laptop.</p>
+
+<ul>
+  <li>0:00 Agent Management Science: organizing AI agent teams</li>
+  <li>3:54 ROBOTIS AI Worker: screw fastening with RL tokens</li>
+  <li>6:53 MicroLED fluidic self-assembly</li>
+  <li>10:00 1HMX Nexus: human body simulation for humanoid data</li>
+  <li>12:08 Tianwen-2 samples asteroid Kamo’oalewa</li>
+  <li>14:51 Faradaic: a 3D printer that electroplates</li>
+  <li>17:22 Custom SSD for the Sony Vaio P</li>
+  <li>19:13 Closing</li>
+</ul>
+
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Sunday, December 13, 2026.</p>
+
+<p>The first story is about how to organize a team of AI agents. This story matters to anyone who runs more than one agent on a task. Researchers at Stanford University and Northeastern University published early findings under the name Agent Management Science. The researchers took principles from decades of research on human organizations. They used those principles to design a team of agents that proves research-level mathematics.</p>
+
+<p>The problem the researchers describe is a trade-off. Agents that talk to each other settle early on one line of reasoning. Agents that work alone cannot build on each other’s discoveries.</p>
+
+<p>The researchers’ team of agents is called the prover, because it searches for the proof of a mathematical statement. The prover separates the work into three phases. In the first phase, three explorer agents work independently. Each explorer agent must challenge one of its own beliefs and propose a test for that belief. In the second phase, each candidate answer goes to an isolated team of four agents. That team of four tries to prove the candidate answer. In the third phase, a separate judge agent reads the record of the proving team. The judge agent took no part in the proof. The judge agent reruns the decisive checks and returns a verdict. A rejected proof sends the search back to an earlier saved state.</p>
+
+<p>The researchers tested the prover on ArXivMath. ArXivMath is a benchmark, a set of test problems used to compare models. The ArXivMath problems are built from new papers, so the model has not seen the answers. The test used the 23 hardest problems from two recent months of ArXivMath. The agents ran on the model GPT-6.1 Sol. The test gave three results. A swarm of agents that worked independently solved 35 percent of the problems. The proving teams alone solved 57 percent. The full prover solved 78 percent. The news site The Decoder reports that the full prover cost nearly three times as much to run as a four-agent team.</p>
+
+<p>A second experiment measured groupthink. Groupthink is the tendency of a group to agree early on one answer, whether that answer is right or wrong. Each team in this experiment held eight small language models of the Qwen family. The teams worked on 25 math problems. When each agent could read a peer’s work on every turn, pairs of agents agreed on the correct answer more often, 44 percent against 28 percent. The pairs of agents also agreed on the same wrong answer more often, 33 percent against 11 percent. So reading a peer’s work tripled the agreement on wrong answers.</p>
+
+<p>A third experiment compared one group of ten coding agents against two groups of five. Neither structure won on every task.</p>
+
+<p>These are early results on small test sets, and the authors say so. The engineer’s lesson is to treat communication between agents as a design parameter, not a default. Three rules follow from the prover. Let the agents explore independently, so that they do not settle early on one line of reasoning. Let the agents share only finished findings. Give the final check to an agent that did not do the work, like the judge agent of the prover.</p>
+
+<hr />
+
+<p>The second story is about a robot that learned to drive screws. The story also shows a method that improves a large robot model without retraining that model. The robot comes from ROBOTIS, the Korean maker of DYNAMIXEL servo motors. ROBOTIS trained its two-armed robot, named AI Worker, to fasten a screw into a motor with a power drill. One arm holds the motor steady. The other arm aligns the driver bit, drives the screw and withdraws.</p>
+
+<p>The AI Worker runs a model from NVIDIA named Isaac GR00T N1.7. GR00T is a vision-language-action model. A vision-language-action model takes camera images and a text instruction, and it outputs arm motions. On its own, the GR00T model completed the screw task about 10 percent of the time. Small grasp errors on each arm add up at the point where the driver bit meets the screw.</p>
+
+<p>ROBOTIS kept the GR00T model frozen. A frozen model keeps its weights, the numbers it learned in training, unchanged. ROBOTIS then added two small parts to the frozen model. The first part is a small encoder, which compresses the internal features of the GR00T model into one vector. This vector is called a reinforcement learning token. The second part is a small network with two hidden layers of 256 units. The small network reads three inputs. The first input is the reinforcement learning token. The second input is the 16 joint and gripper positions of the robot. The third input is the motion that the GR00T model proposes. From these three inputs, the small network outputs a corrected motion for the next 10 control steps.</p>
+
+<p>The small network learns by reinforcement learning, which means learning by trial and reward. The reward is 1 for a fastened screw and 0 for everything else. Training ran on the real robot, with no simulator. The computation ran on the robot’s own NVIDIA Orin computer.</p>
+
+<p>After training, the AI Worker fastened the screw in 29 of 48 trials. That is 60 percent, up from about 10 percent before training. ROBOTIS does not state how many hours or episodes the training took.</p>
+
+<p>The engineer’s lesson is a division of labor. The large GR00T model keeps its general understanding of the scene. The small network, trained on one task, supplies the precision at the moment of contact. Training the small network is affordable on the robot itself, because the small network has few weights to adjust. Retraining the large GR00T model on the robot is not affordable.</p>
+
+<hr />
+
+<p>The third story is about assembling parts that are too small for a machine to place. A microLED display needs millions of light-emitting diodes, or LEDs. Each LED must be set on its own pad. Researchers led by Heiko Jacobs and Alper Soydan made the LEDs place themselves. Their gallium nitride LEDs measure 18 by 18 micrometers and are 2 micrometers thick. The researchers assembled these LEDs at more than 12,000 per minute. Hackster News reports the work from the researchers’ paper.</p>
+
+<p>The method is called fluidic self-assembly. In fluidic self-assembly, the parts move in a liquid and find their own places. The LEDs are assembled on a silicon substrate, a flat base for the circuit. The substrate carries an array of metal pads. Each metal pad is coated with a solder of bismuth, indium and tin. This solder melts at a low temperature.</p>
+
+<p>The substrate sits in a vial of water-based liquid at 85 degrees Celsius. The same vial holds millions of loose LEDs. Tapping the vial moves the loose LEDs across the surface of the substrate. When the gold pad under an LED touches molten solder, surface tension pulls the LED into position. Surface tension is the force that pulls the surface of a liquid together. That one step places the LED, fixes it and connects it.</p>
+
+<p>At this size, chemistry was the obstacle. A solder bump a few micrometers wide oxidizes within seconds. An oxidized solder bump does not wet the gold. To wet a metal means to spread over it and cling to it. The researchers made two changes to slow the oxidation. They tuned the acidity of the liquid. They also removed oxygen from the liquid and from the air above it. The two changes reduced oxidation by a factor of more than 20.</p>
+
+<p>The yield, the share of pads that hold an LED, was 99.77 percent in 60 seconds. The yield reached 99.92 percent after 75 seconds. The average position error was 0.54 micrometers. A small green display with a transparent top electrode proved that the connections work.</p>
+
+<p>The process is not yet scaled to a production panel. The engineer’s lesson is that forces change rank with size. When a part shrinks, its weight falls much faster than the pull of a liquid on its edges. On an LED 18 micrometers wide, surface tension is stronger than gravity. Surface tension is also more precise than a pick-and-place head, the machine tool that sets parts on a circuit board one by one. So the design lets surface tension do the alignment.</p>
+
+<hr />
+
+<p>The fourth story is about training data for humanoid robots. A humanoid robot learns manipulation, the handling of objects, from recorded human demonstrations. Recording these demonstrations in the real world is slow and costly. The company 1HMX introduced a simulation engine named Nexus. Nexus is built around an accurate model of the human body. The Robot Report describes the engine.</p>
+
+<p>Nexus builds a digital human from a few body measurements. A regression model estimates the skeleton and the joint locations. The regression model also estimates the range of motion and the force that each muscle group can apply. 1HMX says the digital human is calibrated to the person within about 5 percent.</p>
+
+<p>A person wearing haptic gloves then performs a task in the simulation. Haptic gloves return the feeling of touch to the wearer’s hands. While the person works, Nexus records five streams of data, synchronized in time. The first two streams are vision and body motion. The next two streams are contact and forces. The fifth stream is the state of each object. Software agents then drive the same simulated body to produce many variations of the task.</p>
+
+<p>1HMX presents Nexus as one part of a training pipeline. Nexus is in private beta. 1HMX says that Nexus does not replace real-world data. A developer still has to transfer the recorded motion to a robot, whose limbs differ from those of a person.</p>
+
+<p>The engineer’s lesson is about which accuracy matters. A policy is the trained program that controls a robot. A policy learns from forces and contacts. So a demonstration with correct forces and plain graphics is worth more than one with realistic graphics and wrong forces.</p>
+
+<hr />
+
+<p>The fifth story is from space exploration. This story matters to a robotics engineer because a spacecraft had to touch a rock that has almost no gravity. On December 5, China’s Tianwen-2 spacecraft touched the asteroid Kamo’oalewa and collected a first sample. The China National Space Administration announced the sampling.</p>
+
+<p>This asteroid, Kamo’oalewa, has a Hawaiian name, because it was discovered from Hawaii in 2016. The name Kamo’oalewa comes from the Hawaiian creation chant Kumulipo. The name means the oscillating fragment, a piece of rock that sways in the sky as seen from Earth.</p>
+
+<p>Kamo’oalewa is about 20 meters long, according to the spacecraft’s images. Kamo’oalewa orbits the Sun on a path that stays near Earth. Seen from Earth, the asteroid appears to loop around our planet. For this reason Kamo’oalewa is called a quasi-moon.</p>
+
+<p>China is the third country to sample an asteroid, after Japan and the United States. Tianwen-2 launched on May 28, 2025. The spacecraft arrived at Kamo’oalewa in July 2026. Tianwen-2 then surveyed the surface for months to choose a sampling site.</p>
+
+<p>The first sample used a touch-and-go contact. In a touch-and-go contact, the spacecraft touches the surface briefly, collects material and backs away. Two earlier missions used the same method, Japan’s Hayabusa and NASA’s OSIRIS-REx. A second attempt will test a new method, in which Tianwen-2 anchors itself to the surface. Anchoring allows longer and more controlled sampling. The spacecraft must descend and attach on its own, because a command from Earth takes too long to arrive.</p>
+
+<p>The sample is expected on Earth by the end of 2027. Tianwen-2 will then fly on to a comet in the asteroid belt. The spacecraft is expected to arrive at the comet in the mid-2030s.</p>
+
+<p>The lesson for a robotics engineer is that a rock 20 meters long is an extreme case of contact. The gravity of such a rock is too weak to hold a spacecraft down. So any push against the surface pushes the spacecraft away from the asteroid. Anchoring is the attempt to create a reaction force where gravity provides none. A reaction force is the force that holds the spacecraft in place while it pushes on the rock.</p>
+
+<hr />
+
+<p>The sixth story is a maker project that prints copper circuits inside a 3D print. This project matters to makers because a printed part could then carry its own wiring. Johnson Che built a printer named Faradaic. The word faradaic comes from electrochemistry, and from the name of Michael Faraday. Faradaic is a tool-changing printer, which means the printer swaps one working head for another during a job. The printer is based on the open Voron design. Hackaday reports the project.</p>
+
+<p>Beside the plastic extruder, Faradaic carries three more tools. An airbrush sprays a conductive paint. A dispenser places a liquid called the electrolyte. A plating head deposits the copper.</p>
+
+<p>A copper trace is made in three steps. In the first step, the airbrush sprays a trace of graphite paint. Graphite paint conducts electricity, but only weakly. A small motor stirs the graphite paint, because the paint otherwise clumps.</p>
+
+<p>In the second step, the dispenser places a pool of copper sulfate solution on the graphite trace. The copper sulfate solution is the electrolyte, a liquid that holds dissolved copper and conducts current. The dispenser is a peristaltic pump, which moves liquid by squeezing a soft tube. The pump can also run backward to pull back drips.</p>
+
+<p>In the third step, the plating head touches the graphite trace with spring contacts. The plating head also feeds a copper wire into the pool, as the second electrode. Electric current then flows from the copper wire, through the solution, to the graphite. The current deposits copper onto the graphite. This process is called electroplating.</p>
+
+<p>The results are still rough. Plating lowers the resistance of a trace by about 50 percent, compared with graphite alone.</p>
+
+<p>The engineer’s lesson is in the tool changer. Once a machine can swap heads, each process step becomes one more head. The hard work then moves to the software. The software must plan the thickness of the paint and the volume of the electrolyte. The software must also plan the dwell time and the plating current. The dwell time is how long the plating head stays over one spot.</p>
+
+<hr />
+
+<p>The seventh story is short, and it is about repair by redesign. The Sony Vaio P is a pocket laptop with a 64 gigabyte solid-state drive. This drive is hard to replace for two reasons. The drive connects through IDE, an obsolete interface for storage. Its circuit board also has a shape that no other drive matches. When one of these drives failed, a builder known as dosdude1 designed a replacement. Hackaday reports the project.</p>
+
+<p>The circuit came from an earlier open drive design by dosdude1. The outline of the Vaio drive is smaller, so the new board needed six layers. The new board had no room for termination resistors on the interface lines. A termination resistor absorbs a signal at the end of a line, so that the signal does not reflect back. Without room for these resistors, the builder matched the lengths of the traces to keep the signal timing.</p>
+
+<p>The first board fit the laptop, with one fault. The pinout of the connector, the order of its pins, was mirrored. So the drive works when it is installed upside down. The controller of the new drive detected only part of the flash memory. Even so, the laptop now runs with 128 gigabytes, twice the capacity of the original drive.</p>
+
+<p>The larger lesson is that obsolete hardware can be repaired by redesign. One builder, working with open design tools, replaced a part that its maker stopped producing years ago. AI assistants that read datasheets and review board layouts now bring this kind of repair within reach of many more builders.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+  <li>
+    <p>The Decoder:</p>
+
+    <p><a href="https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/">https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/</a></p>
+  </li>
+  <li>
+    <p>Agent Sciences Research Initiative:</p>
+
+    <p><a href="https://agent-sciences.org/blog/ams/">https://agent-sciences.org/blog/ams/</a></p>
+  </li>
+  <li>
+    <p>ROS Discourse:</p>
+
+    <p><a href="https://discourse.openrobotics.org/t/screwing-into-dynamixel-via-nvidia-isaac-gr00t-with-rl/60657">https://discourse.openrobotics.org/t/screwing-into-dynamixel-via-nvidia-isaac-gr00t-with-rl/60657</a></p>
+  </li>
+  <li>
+    <p>ROBOTIS:</p>
+
+    <p><a href="https://docs.robotis.com/technical-story/ai-worker-gr00t-rl-training/">https://docs.robotis.com/technical-story/ai-worker-gr00t-rl-training/</a></p>
+  </li>
+  <li>
+    <p>Hackster News:</p>
+
+    <p><a href="https://www.hackster.io/news/microled-displays-that-build-themselves-b2f198996701">https://www.hackster.io/news/microled-displays-that-build-themselves-b2f198996701</a></p>
+  </li>
+  <li>
+    <p>Research Square:</p>
+
+    <p><a href="https://doi.org/10.21203/rs.3.rs-8990492/v1">https://doi.org/10.21203/rs.3.rs-8990492/v1</a></p>
+  </li>
+  <li>
+    <p>The Robot Report:</p>
+
+    <p><a href="https://www.therobotreport.com/why-biomechanical-accuracy-matters-more-than-photorealism-in-humanoid-training/">https://www.therobotreport.com/why-biomechanical-accuracy-matters-more-than-photorealism-in-humanoid-training/</a></p>
+  </li>
+  <li>
+    <p>The Planetary Society:</p>
+
+    <p><a href="https://www.planetary.org/articles/tianwen-2-has-collected-asteroid-samples-from-kamooalewa">https://www.planetary.org/articles/tianwen-2-has-collected-asteroid-samples-from-kamooalewa</a></p>
+  </li>
+  <li>
+    <p>Wikipedia:</p>
+
+    <p><a href="https://en.wikipedia.org/wiki/469219_Kamo%CA%BBoalewa">https://en.wikipedia.org/wiki/469219_Kamo%CA%BBoalewa</a></p>
+  </li>
+  <li>
+    <p>Hackaday:</p>
+
+    <p><a href="https://hackaday.com/2026/12/10/faradaic-printer-extrudes-electroplates/">https://hackaday.com/2026/12/10/faradaic-printer-extrudes-electroplates/</a></p>
+  </li>
+  <li>
+    <p>Hackaday:</p>
+
+    <p><a href="https://hackaday.com/2026/12/13/reviving-a-mini-laptop-with-a-custom-ssd/">https://hackaday.com/2026/12/13/reviving-a-mini-laptop-with-a-custom-ssd/</a></p>
+  </li>
+</ul>
+
+</div>
+  <footer class="quiet">© 2026 Uki D. Lucas<span aria-hidden="true">|</span><a href="/contact/">Contact us and Subscribe</a></footer>
+
+</main>
+<script src="/assets/js/fog.js" defer></script>
+
+</body>
+</html>
