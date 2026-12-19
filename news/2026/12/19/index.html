@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily News, December 19, 2026 | AI Autonomous Robotics</title>
   <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261219080111">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219083446">
 </head>
 <body class="inner">
 <div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
@@ -23,7 +23,7 @@
   <h1>Daily News, December 19, 2026</h1>
   
   <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/FaS0MfmVBpk" title="Daily News, December 19, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-  <p class="date"><a href="https://www.youtube.com/watch?v=FaS0MfmVBpk&amp;list=PLaOMGNwNLqAg">Open video on YouTube and Subscribe</a></p>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=FaS0MfmVBpk&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
   
   <div class="body">
 <p>Boston Dynamics’ Atlas sequences car parts for a week at a Hyundai plant, at half the pace the line needs. Meta’s Muse Glimmer 1.5 runs on one graphics card. Nomagic of Warsaw is named the best Polish company in Germany. An open-source FPGA board for makers. An Arduino shield measures distance by radio timing. Amazon and Zipline agree on drone delivery. Richard Miller lists seven problems in aging research. And a stolen first edition of Copernicus returns to Poland.</p>
@@ -40,25 +40,187 @@
   <li>17:35 Closing</li>
 </ul>
 
-<p>Sources:</p>
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Saturday, December 19, 2026.</p>
+
+<p>The first story is about a humanoid robot doing a full factory job for a week. This story matters because it shows, with numbers, how far a humanoid still is from production pace. Boston Dynamics brought its Atlas robot to the Hyundai Motor Group Metaplant America in Georgia for a week-long trial. The Robot Report published an interview about the results yesterday.</p>
+
+<p>The job is called sequencing. Parts arrive from suppliers in containers, one kind of part per container. Atlas moves each part onto a dolly in the order in which the cars come down the assembly line. In this trial, Atlas handled one part, a trim cover for the pillar between the seats, in four variants for four car models. Atlas read each order from the factory’s Manufacturing Execution System, picked the right variant, scanned its barcode with a camera in the hand, and placed it in the right slot.</p>
+
+<p>Atlas completed 98 percent of the sequence from start to end. Each part took 1 to 2 minutes, or about 30 parts per hour. The plant builds about one car per minute, so it needs at least 60 parts per hour. Atlas is therefore about half as fast as the job requires. A person helped about once every 20 minutes, and most of that help was a short spoken instruction, not remote control of the robot.</p>
+
+<p>The control system has three levels, and each runs at a different rate. The lowest level keeps balance and moves the whole body 50 times per second, trained with reinforcement learning in simulation. The middle level is one action model that runs on the robot 5 times per second and controls walking, hands and gaze. That model was trained further on about 400 hours of examples from this job. The top level plans the job about once every 3 seconds. It is built on Google’s Gemini Robotics-ER reasoning model, tuned on recorded failures, and it runs in the cloud. When a person comes within 2 m, Atlas pauses.</p>
+
+<p>Boston Dynamics describes a problem it calls the success-starvation paradox. When the robot fails only once every 30 minutes, an eight hour shift produces only about 16 failures, spread across many kinds. Training needs tens of examples of each kind of failure. So the better the robot becomes, the slower it learns from its own mistakes. The company aims for production readiness in 2027 and for sequencing at the Georgia plant from 2028.</p>
+
+<p>The engineer’s lesson is about rare failures. When a system becomes reliable, waiting for faults to happen is too slow. Collect the most frequent failure modes on purpose, reproduce them, and test every new version against all of them.</p>
+
+<hr />
+
+<p>The second story is about a capable AI model that runs on one graphics card. This story matters because a model on your own hardware keeps your data local and has no per-token bill. Meta released Muse Glimmer 1.5 yesterday, with open weights under the Apache 2.0 license.</p>
+
+<p>Muse Glimmer 1.5 has about 30 billion parameters. It is a dense model, so every parameter takes part in computing each token. Yesterday’s episode described Mistral’s mixture of experts models, where only a small part of the model works on each token. The model reads text, images and video, and it writes text. Its context window is over 1 million tokens.</p>
+
+<p>Meta also released two versions with 4-bit numbers. These versions were trained to match the full model, rather than simply rounded after training. Meta reports an average accuracy loss of 2 percent or less across 16 tests. In 4-bit form, the weights and the memory for 1 million tokens of context together take about 22 GiB. On a graphics card with 24 GB of memory, Meta lists 512,000 tokens of context, or 1 million when the image encoder is moved to the main processor.</p>
+
+<p>Artificial Analysis, an independent testing company, scores the model 31 on its Intelligence Index. That is the highest score of any open-weights model under 40 billion parameters. Alibaba’s Qwen4 model with 35 billion parameters scores 24 on the same index. On Terminal-Bench, a test of agentic coding in a command line, Artificial Analysis measured 34.8 percent. Artificial Analysis also found the model’s weakness. The model knows fewer facts, and it more often declines to answer, which lowered its rate of wrong answers from 84 percent to 34 percent.</p>
+
+<p>The engineer’s lesson is to budget memory in two parts. The weights are a fixed cost. The context memory grows with every token the model keeps. A long document can need as much memory as the model itself, so compress both.</p>
+
+<hr />
+
+<p>The third story comes from Poland. Nomagic, a robotics company in Warsaw, received an award yesterday as the best Polish company in Germany. The award came from the Polish embassy, at a gala of the Polish Business Club in Berlin. This story is included because the work behind the award is warehouse picking, one of the hardest everyday jobs for a robot arm.</p>
+
+<p>Nomagic builds AI software that lets robot arms pick, pack and sort items they have never seen before. The company names three customers in Germany: Zalando, Arvato and Fiege. Zalando, the online fashion retailer, has also invested in the company. The chief executive and co-founder is Kacper Nowicki, an engineer from Poland.</p>
+
+<p>On December 3, Nomagic also received a Supply Chainer Award for fully autonomous handling of shoeboxes. The company keeps a growing collection of unusual warehouse cases, which it calls the Library of Chaos. A torn bag, a box in an odd position or a shiny wrapper each becomes a training example.</p>
+
+<p>The engineer’s lesson connects this story to the first one. A robot fails on the rare case, not on the common one. A deliberate collection of rare cases is the same remedy Boston Dynamics describes for Atlas.</p>
+
+<hr />
+
+<p>The fourth story is for makers. Chipfoundry has published an open-source FPGA board, and Adafruit described it yesterday. This story matters because an FPGA lets a maker test a digital chip design in real hardware before paying to manufacture the chip.</p>
+
+<p>An FPGA is a field-programmable gate array. It is a chip of logic blocks whose connections are set by a file loaded at startup. The board is called TT06-FPGA-ICE40UP5K. It uses the Lattice iCE40UP5K, a low-power FPGA with about 5,280 logic cells, 8 multiplier blocks and over 1 Mbit of memory.</p>
+
+<p>The board measures 50 mm by 53 mm, on a four-layer circuit board. A 24 MHz clock drives the FPGA, and a regulator supplies its 1.2 V core voltage. The board carries an RGB LED, test points, protection diodes and two connectors for external hardware. The design files for KiCad, the schematic and the bill of materials are open under the Apache 2.0 license.</p>
+
+<p>The board can host Tiny Tapeout projects. Tiny Tapeout is a program in which hundreds of small digital designs share one manufactured chip. The iCE40 family is also supported by a fully open toolchain, Yosys and nextpnr, so the whole path from code to hardware can be free.</p>
+
+<p>The engineer’s lesson is to prove a design where a mistake is cheap. Reloading an FPGA takes seconds. A new chip run takes months. Find the faults in the FPGA first.</p>
+
+<hr />
+
+<p>The fifth story is also for makers. Arduino has released a shield that measures distance with radio timing. This story matters because it brings positioning to within centimeters into a workshop, without cameras. Hackster described the UNO UWB Shield on December 17. The shield costs about $36.</p>
+
+<p>UWB means ultra-wideband. A UWB radio sends very short pulses across a wide band of frequencies, about 500 MHz wide. A short pulse has a sharp start, so the receiver can time its arrival precisely. Radio travels about 30 cm in one nanosecond. Measuring the travel time therefore gives the distance.</p>
+
+<p>The shield uses a Truesense module with an NXP Trimension SR150 chip. The shield has three antennas on the circuit board, one for sending and two for receiving. It works on UWB channels 5 and 9, under the IEEE 802.15.4z standard, and it talks to the Arduino UNO Q over SPI.</p>
+
+<p>With one shield and one tag, the shield measures the distance by two-way ranging. One radio sends a pulse, the other answers, and each side records its own delays. The round trip removes the error of the two clocks running at different rates. With four boards placed around a room, the system can locate a tag in two or three dimensions, such as a mobile robot or a tool.</p>
+
+<p>The engineer’s lesson is about clocks. One centimeter of distance is about 33 picoseconds of radio travel. No cheap clock agrees with another to that level. Two-way ranging works because it measures time differences on each side, so the clock errors cancel out.</p>
+
+<hr />
+
+<p>The sixth story is about drones delivering everyday orders. This story matters because it moves autonomous flight from a pilot program to a large retail network. Amazon and Zipline announced an agreement yesterday. From 2027, Zipline drones will deliver orders from selected Amazon Now and Same-Day sites, with more sites added over time.</p>
+
+<p>Zipline operates under its own Federal Aviation Administration certificate for air carriers, known as Part 135. Both companies take part in UAS Traffic Management, a system for sharing flight plans between drone operators. Zipline will install chargers at selected Amazon sites.</p>
+
+<p>At the customer’s address, the Zipline drone stays more than 90 m in the air. The drone lowers a small pod with the order on a tether. Zipline says the pod delivers precisely even in strong wind, and the drone then flies back to recharge. Zipline began with blood deliveries to one hospital in Rwanda in 2016.</p>
+
+<p>The engineer’s lesson is to separate the hard parts. The drone stays high, away from people, wires and trees. Only the light pod comes down. A design that keeps the heavy, fast machine away from the cluttered last few meters is safer and simpler.</p>
+
+<hr />
+
+<p>The seventh story is a critique of longevity research by one of its leaders. This story matters because it questions tools that many longevity studies depend on. Richard Miller is one of the leaders of the Interventions Testing Program, a long-running test of life-extending drugs in mice. He published a paper in The EMBO Journal titled “Seven ways not to think carefully about aging”. Lifespan.io described it yesterday.</p>
+
+<p>Miller defines aging as the process that turns a healthy young adult into an old one, for the whole body. He argues that aging has many causes, even for one symptom such as loss of muscle strength. He also doubts that many measured changes can be combined into one number called biological age.</p>
+
+<p>His example is the epigenetic clock, which estimates age from chemical marks on DNA. A 2023 study found that some of these clocks rose during pregnancy, after emergency surgery and in severe illness, and fell again after recovery. Those authors concluded that stress raises biological age for a while. Miller concludes that the clocks do not reliably measure age.</p>
+
+<p>Miller compares a biomarker of age to a car’s odometer, which shows the distance already traveled. He proposes aging rate indicators instead, which work like a speedometer. He also questions the idea that all senescent cells form one class. Yesterday’s episode described a mouse study that removed such cells. His proposal is to compare young mice that are known to age at different rates, because of a drug, a diet or a gene.</p>
+
+<p>The engineer’s lesson is to test an instrument against disturbances. A gauge that also responds to other causes cannot tell you about the one cause you want to measure. Before trusting a sensor, change everything except the quantity it should measure, and see whether the reading moves.</p>
+
+<hr />
+
+<p>The eighth story is from Poland, and it is about the book that moved the Earth. This story is included because science recovered a piece of its own history, with the help of imaging that sees what the eye cannot. Poland has recovered a first edition of De revolutionibus orbium coelestium, On the Revolutions of the Celestial Spheres, by Nicolaus Copernicus. The copy was stolen from an academic library in Kraków in 1998.</p>
+
+<p>Copernicus was born in Toruń in 1473. His book, printed in 1543, placed the Sun, not the Earth, at the center of the planetary orbits. About 270 copies of the first edition survive. Poland held 14 of them, and now holds 15 again.</p>
+
+<p>In August, Laura Massey, an expert in the history of science at Shapero Rare Books in London, recognized the stolen copy. The ownership marks and the original binding had been removed. Experts at the Harvard University Archives and at the National Museum in Kraków confirmed the copy with multispectral photography, ultraviolet and infrared light. These methods showed faded inscriptions and ownership marks that are invisible in ordinary light. The book was handed over at the Polish embassy in London yesterday.</p>
+
+<p>The engineer’s lesson is that each wavelength shows a different property of a material. Ink, paper and scraped surfaces reflect and absorb ultraviolet and infrared light differently. The same principle lets a farmer’s camera see plant stress, and lets an inspection camera see a hidden crack.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
 
 <ul>
-  <li>The Robot Report: <a href="https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/">https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/</a></li>
-  <li>Boston Dynamics: <a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/">https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/</a></li>
-  <li>The Decoder: <a href="https://the-decoder.com/metas-muse-glimmer-1-5-runs-locally-on-a-single-graphics-card-with-24gb-of-memory/">https://the-decoder.com/metas-muse-glimmer-1-5-runs-locally-on-a-single-graphics-card-with-24gb-of-memory/</a></li>
-  <li>Meta: <a href="https://research.meta.ai/blog/muse-glimmer-1-5">https://research.meta.ai/blog/muse-glimmer-1-5</a></li>
-  <li>Hugging Face: <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B</a></li>
-  <li>Artificial Analysis: <a href="https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5">https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5</a></li>
-  <li>Nomagic: <a href="https://nomagic.ai/news/nomagic-wins-award-for-best-polish-company-in-germany/">https://nomagic.ai/news/nomagic-wins-award-for-best-polish-company-in-germany/</a></li>
-  <li>Nomagic: <a href="https://nomagic.ai/news/nomagic-receives-2026-supply-chainer-award-for-physical-ai-innovation-in-fashion-logistics/">https://nomagic.ai/news/nomagic-receives-2026-supply-chainer-award-for-physical-ai-innovation-in-fashion-logistics/</a></li>
-  <li>Adafruit: <a href="https://blog.adafruit.com/2026/12/18/open-source-fpga-board-uses-lattice-ice40up5k/">https://blog.adafruit.com/2026/12/18/open-source-fpga-board-uses-lattice-ice40up5k/</a></li>
-  <li>Open Source For You: <a href="https://www.opensourceforu.com/2026/12/open-source-fpga-board-uses-lattice-ice40up5k/">https://www.opensourceforu.com/2026/12/open-source-fpga-board-uses-lattice-ice40up5k/</a></li>
-  <li>Hackster: <a href="https://www.hackster.io/news/arduino-goes-the-distance-with-uwb-067bb6250110">https://www.hackster.io/news/arduino-goes-the-distance-with-uwb-067bb6250110</a></li>
-  <li>FLYING Magazine: <a href="https://www.flyingmag.com/amazon-zipline-partner-for-autonomous-drone-delivery/">https://www.flyingmag.com/amazon-zipline-partner-for-autonomous-drone-delivery/</a></li>
-  <li>Amazon: <a href="https://www.aboutamazon.com/news/company-news/amazon-zipline-drone-delivery-agreement">https://www.aboutamazon.com/news/company-news/amazon-zipline-drone-delivery-agreement</a></li>
-  <li>Lifespan.io: <a href="https://lifespan.io/richard-miller-has-seven-problems-with-geroscience/">https://lifespan.io/richard-miller-has-seven-problems-with-geroscience/</a></li>
-  <li>The EMBO Journal: <a href="https://link.springer.com/article/10.1038/s44318-026-00946-2">https://link.springer.com/article/10.1038/s44318-026-00946-2</a></li>
-  <li>Notes from Poland: <a href="https://notesfrompoland.com/2026/12/18/poland-recovers-first-edition-of-groundbreaking-copernicus-book-stolen-in-1998/">https://notesfrompoland.com/2026/12/18/poland-recovers-first-edition-of-groundbreaking-copernicus-book-stolen-in-1998/</a></li>
+  <li>
+    <p>The Robot Report:</p>
+
+    <p><a href="https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/">https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/</a></p>
+  </li>
+  <li>
+    <p>Boston Dynamics:</p>
+
+    <p><a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/">https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work/</a></p>
+  </li>
+  <li>
+    <p>The Decoder:</p>
+
+    <p><a href="https://the-decoder.com/metas-muse-glimmer-1-5-runs-locally-on-a-single-graphics-card-with-24gb-of-memory/">https://the-decoder.com/metas-muse-glimmer-1-5-runs-locally-on-a-single-graphics-card-with-24gb-of-memory/</a></p>
+  </li>
+  <li>
+    <p>Meta:</p>
+
+    <p><a href="https://research.meta.ai/blog/muse-glimmer-1-5">https://research.meta.ai/blog/muse-glimmer-1-5</a></p>
+  </li>
+  <li>
+    <p>Hugging Face:</p>
+
+    <p><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B</a></p>
+  </li>
+  <li>
+    <p>Artificial Analysis:</p>
+
+    <p><a href="https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5">https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5</a></p>
+  </li>
+  <li>
+    <p>Nomagic:</p>
+
+    <p><a href="https://nomagic.ai/news/nomagic-wins-award-for-best-polish-company-in-germany/">https://nomagic.ai/news/nomagic-wins-award-for-best-polish-company-in-germany/</a></p>
+  </li>
+  <li>
+    <p>Nomagic:</p>
+
+    <p><a href="https://nomagic.ai/news/nomagic-receives-2026-supply-chainer-award-for-physical-ai-innovation-in-fashion-logistics/">https://nomagic.ai/news/nomagic-receives-2026-supply-chainer-award-for-physical-ai-innovation-in-fashion-logistics/</a></p>
+  </li>
+  <li>
+    <p>Adafruit:</p>
+
+    <p><a href="https://blog.adafruit.com/2026/12/18/open-source-fpga-board-uses-lattice-ice40up5k/">https://blog.adafruit.com/2026/12/18/open-source-fpga-board-uses-lattice-ice40up5k/</a></p>
+  </li>
+  <li>
+    <p>Open Source For You:</p>
+
+    <p><a href="https://www.opensourceforu.com/2026/12/open-source-fpga-board-uses-lattice-ice40up5k/">https://www.opensourceforu.com/2026/12/open-source-fpga-board-uses-lattice-ice40up5k/</a></p>
+  </li>
+  <li>
+    <p>Hackster:</p>
+
+    <p><a href="https://www.hackster.io/news/arduino-goes-the-distance-with-uwb-067bb6250110">https://www.hackster.io/news/arduino-goes-the-distance-with-uwb-067bb6250110</a></p>
+  </li>
+  <li>
+    <p>FLYING Magazine:</p>
+
+    <p><a href="https://www.flyingmag.com/amazon-zipline-partner-for-autonomous-drone-delivery/">https://www.flyingmag.com/amazon-zipline-partner-for-autonomous-drone-delivery/</a></p>
+  </li>
+  <li>
+    <p>Amazon:</p>
+
+    <p><a href="https://www.aboutamazon.com/news/company-news/amazon-zipline-drone-delivery-agreement">https://www.aboutamazon.com/news/company-news/amazon-zipline-drone-delivery-agreement</a></p>
+  </li>
+  <li>
+    <p>Lifespan.io:</p>
+
+    <p><a href="https://lifespan.io/richard-miller-has-seven-problems-with-geroscience/">https://lifespan.io/richard-miller-has-seven-problems-with-geroscience/</a></p>
+  </li>
+  <li>
+    <p>The EMBO Journal:</p>
+
+    <p><a href="https://link.springer.com/article/10.1038/s44318-026-00946-2">https://link.springer.com/article/10.1038/s44318-026-00946-2</a></p>
+  </li>
+  <li>
+    <p>Notes from Poland:</p>
+
+    <p><a href="https://notesfrompoland.com/2026/12/18/poland-recovers-first-edition-of-groundbreaking-copernicus-book-stolen-in-1998/">https://notesfrompoland.com/2026/12/18/poland-recovers-first-edition-of-groundbreaking-copernicus-book-stolen-in-1998/</a></p>
+  </li>
 </ul>
 
 </div>

@@ -49,14 +49,24 @@ h1, h2 { font-weight: 400; font-style: italic; color: var(--ink-soft); line-heig
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .sheet h1 { font-size: 2.8rem; font-style: normal; font-weight: 500; color: var(--ink); margin: 0 0 .4rem; }
 .intro { max-width: none; font-size: clamp(1.1rem, .5vw + .85rem, 1.4rem); line-height: 1.6; color: var(--ink-quiet); margin-bottom: 2.2rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.4rem 1.8rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2.4rem 1.8rem; }
 .card h2 { font-size: 1.25rem; font-style: normal; font-weight: 500; color: var(--ink); margin: .2rem 0 .3rem; line-height: 1.3; }
 .card h2 a { text-decoration: none; }
-.card .excerpt { margin: 0; font-size: .95rem; color: #5b5a4c; }
+.card .excerpt { margin: 0; font-size: 1rem; line-height: 1.6; color: #5b5a4c; }
 .date { font-size: .8rem; font-style: italic; color: var(--ink-quiet); margin: .7rem 0 0; }
 .video { aspect-ratio: 16 / 9; background: rgba(239, 233, 220, .9); border-radius: 4px; display: grid; place-items: center; color: var(--ink-quiet); font-style: italic; text-decoration: none; }
 .article { padding-left: max(11rem, calc(50% - 26rem)); padding-right: max(11rem, calc(50% - 26rem)); }
 .article .video.wide { margin: 1.5rem 0 .4rem; }
+.cta { margin: 1.2rem 0 2rem; }
+.cta .youtube { display: inline-flex; align-items: center; gap: .7rem; padding: .85rem 1.7rem; border-radius: 2.5rem; background: #b3322b; color: #fffaf3; font: 600 1.3rem/1.3 var(--serif); text-decoration: none; box-shadow: 0 4px 14px rgba(120, 30, 25, .25); transition: background .2s, transform .2s; }
+.cta .youtube:hover, .cta .youtube:focus-visible { background: #95261f; transform: translateY(-1px); }
+.cta .youtube span { font-size: .9em; }
+.article .body h2 { margin-top: 2.2em; }
+.article .body h2 + ul li { margin-bottom: .5em; }
+.article .body h2 + ul li p { margin: 0; }
+.article .body li a[href^="http"] { padding-left: 1.2em; display: inline-block; overflow-wrap: anywhere; font-size: .92em; }
+.article .body hr { border: 0; text-align: center; margin: 1.8em 0; }
+.article .body hr::after { content: "…"; color: var(--ink-quiet); font-size: 1.4rem; }
 .video { overflow: hidden; }
 .video img, .video iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
 .card:hover .video img { filter: brightness(1.04); }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily News, December 15, 2026 | AI Autonomous Robotics</title>
   <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261219080111">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219083446">
 </head>
 <body class="inner">
 <div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
@@ -23,7 +23,7 @@
   <h1>Daily News, December 15, 2026</h1>
   
   <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/K-MhqyZWymA" title="Daily News, December 15, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-  <p class="date"><a href="https://www.youtube.com/watch?v=K-MhqyZWymA&amp;list=PLaOMGNwNLqAg">Open video on YouTube and Subscribe</a></p>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=K-MhqyZWymA&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
   
   <div class="body">
 <p>OpenAI’s Skydive lets ChatGPT control a Mac from live video instead of screenshots. The Action Lab senses motion through a wall with ESP32 boards and Wi-Fi channel state information. Merlin Pilot flies a Cessna Caravan to a dirt landing zone and back with no ground station. Rivian dates its R2 with lidar and the RAP1 computer for the first half of 2027. Exercise vesicles carrying irisin improve memory in Alzheimer’s model mice. A metabolic vulnerability index sharpens dementia risk in 367,657 UK Biobank participants. And Scripps builds a hybrid research ship that tracks underwater robots.</p>
@@ -39,19 +39,145 @@
   <li>14:59 Closing</li>
 </ul>
 
-<p>Sources:</p>
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Tuesday, December 15, 2026.</p>
+
+<p>The first story is about an AI that watches a computer screen as live video. This story matters to anyone who builds agents that use software the way a person does. On December 14, OpenAI released Skydive in the ChatGPT desktop app for macOS. Skydive lets ChatGPT move the pointer, click, type and switch between applications, from a spoken or typed instruction.</p>
+
+<p>The earlier method of computer use worked in a loop of still images. The model asked for a screenshot. The model analyzed the screenshot, acted once, and then asked for another screenshot to check the result. Skydive replaces the still images with a live video stream of the whole desktop. The model sees the screen while it acts. Spoken instructions stream in at the same time, as audio tokens.</p>
+
+<p>The figures that follow are OpenAI’s own and are not independently tested. OpenAI says Skydive is more than 10 times as fast as its previous computer use. On the OSWorld 2.1 benchmark, a task took about two minutes, down from 11 minutes. OpenAI also says Skydive is not always faster, because it still waits for slow websites and slow applications.</p>
+
+<p>The user stays in control. Moving the mouse takes control back from the model. Before a sensitive action, such as sending a message or deleting a file, Skydive pauses for a few seconds and asks the user to review it. At launch, Skydive is open to Business Premium users and to Pro subscribers outside Europe and the United Kingdom. Windows support is promised later.</p>
+
+<p>The engineer’s lesson is about the control loop. An agent that must stop and request a picture after every action spends most of its time waiting for its own sensor. A continuous stream turns the same model into a closed loop that reacts as the screen changes. The same design choice separates a robot that moves in steps from one that moves smoothly.</p>
+
+<hr />
+
+<p>The second story is about seeing motion through a wall with Wi-Fi. This story matters to makers, because it needs only a few ESP32 boards that cost a few dollars each. Hackster News reported on December 14 a demonstration by the YouTube channel The Action Lab.</p>
+
+<p>The idea came from a bathroom light. The light switched on when someone walked down the hallway outside, even with the bathroom door closed. That light used a microwave motion sensor, not the more common passive infrared sensor. Microwaves pass through many building materials, and infrared light does not.</p>
+
+<p>Wi-Fi uses roughly the same frequency range as a microwave oven, at a tiny fraction of the power. Wi-Fi signals reflect from walls, furniture and people. When a person moves, the signal that reaches the receiver changes. A Wi-Fi signal is made of many closely spaced frequencies, called subcarriers. A receiver already measures the amplitude and the phase of every subcarrier, to correct distortion and recover the data. That set of measurements is called channel state information.</p>
+
+<p>Most computer Wi-Fi hardware does not expose channel state information. The ESP32 does. The Action Lab loaded a slightly modified version of the open RuView firmware onto the boards. The Action Lab also added support for live ESP32 data to the RavenScope application, which draws the measurements on screen. The setup detected small movements of a person sitting in the next room.</p>
+
+<p>With enough transmitters, receivers and training data, machine learning can estimate the positions of a person’s limbs in three dimensions. The Action Lab has not collected enough training data to do that yet. Proposed uses include detecting falls of elderly people at home and switching lights by where people stand. The same capability raises a privacy question, because Wi-Fi signals are already in nearly every home.</p>
+
+<p>The engineer’s lesson is that a radio is already a sensor. Every receiver measures the channel in order to decode data. A maker who can read those internal measurements gains a motion sensor with no new hardware.</p>
+
+<hr />
+
+<p>The third story is about an airplane that flew itself to a dirt landing zone and back. This story matters because it shows autonomy in a full mission, not only in one phase of flight. On December 11, a Cessna 208B Caravan flew a simulated casualty evacuation in Morocco, for U.S. Africa Command. FLYING Magazine reported it on December 14.</p>
+
+<p>The software is Merlin Pilot, from Merlin Labs of Boston. A safety pilot was on board, but no crew and no remote ground station helped. The software handled takeoff, landing and the flight between them. The aircraft carried 804 pounds over a round trip of 597 nautical miles. The aircraft departed Tan-Tan, landed several times on a newly prepared dirt strip, simulated loading a patient, and returned. The Royal Moroccan Armed Forces reported less than four minutes to load the patient.</p>
+
+<p>Merlin Pilot plans its own route from an operator’s task, and it adjusts the route to hazards. Merlin Pilot talks to air traffic control in natural language. Merlin Pilot keeps flying safely when its communication links are lost. That last point is the reason for the test. A remotely piloted aircraft depends on a command link, and in remote terrain that link may not exist.</p>
+
+<p>Merlin describes its software as independent of the aircraft type. Merlin holds a $105 million contract with U.S. Special Operations Command to automate the C-130 transport.</p>
+
+<p>The engineer’s lesson is about where the decisions live. A remotely piloted aircraft keeps its judgement on the ground and fails when the link fails. An autonomous aircraft carries its judgement on board, so the loss of a link becomes an ordinary event, not an emergency.</p>
+
+<hr />
+
+<p>The fourth story is about lidar arriving in a mass-market car. Rivian, the American electric vehicle maker, gave a delivery window at its Autonomy and AI Day. Customers will receive R2 vehicles with lidar and Rivian’s own autonomy computer, RAP1, in the first half of 2027. Lidar News reported it on December 14, citing InsideEVs.</p>
+
+<p>Each car carries one lidar at the center of the windshield, 11 cameras and five radar sensors. Lidar measures distance directly with laser light. Lidar gives the car a second, independent way to measure the road when cameras struggle with glare, darkness or bad weather. Lidar News reports the RAP1 computer at 1,600 trillion operations per second, in sparse eight-bit integer arithmetic. Rivian’s head of investor relations said the lidar costs Rivian a few hundred dollars per car. Both figures are company claims, and the lidar supplier was not named.</p>
+
+<p>Rivian says the new hardware will not change what drivers notice for some time. Hands-off driving from point to point already works on Rivians built from 2025, without lidar. The lidar is for the next goal, driving with the driver’s eyes off the road. R2 vehicles delivered before the lidar version will not be retrofitted.</p>
+
+<p>The engineer’s lesson is about installing sensors ahead of the software. A sensor that costs a few hundred dollars, fitted to every car now, collects the data the next software release needs. Cars built without it can never join that release.</p>
+
+<hr />
+
+<p>The fifth story is about how exercise may protect memory. This story matters to anyone following longevity research, because it names a molecular courier. A paper in Nature Aging reports that tiny packages released into the blood during exercise improve memory in mice with features of Alzheimer’s disease. Lifespan.io reported it on December 14.</p>
+
+<p>The packages are extracellular vesicles. An extracellular vesicle is a small bubble of membrane that one cell sends and another cell receives. The cargo in question is a protein called FNDC5 and its fragment, irisin. Irisin rises with exercise. Irisin raises the brain’s production of brain-derived neurotrophic factor, a protein that protects neurons.</p>
+
+<p>The researchers made mice swim for one hour a day, five days a week, for five weeks. The vesicles in the blood of those mice carried more FNDC5 and irisin. The researchers injected those vesicles into other mice. The mice that received vesicles from swimmers did better on a spatial memory test than mice that received vesicles from sedentary animals. In two mouse models of Alzheimer’s disease, vesicles from exercised mice improved memory tests. Vesicles from mice without the FNDC5 gene gave no benefit, even after exercise.</p>
+
+<p>In people, young men followed six weeks of high-intensity interval training. Afterward, the FNDC5 and irisin in their blood had risen, and it tracked the level of brain-derived neurotrophic factor. The human part shows an association, not a treatment. The authors’ next step is to load vesicles with irisin and test them as a therapy in animals.</p>
+
+<p>The engineer’s lesson is about proving a causal chain. The team did not stop at a correlation between exercise and memory. The team moved the suspected carrier from one animal to another, and then removed the gene behind the cargo. When the effect follows the carrier and disappears without the cargo, the mechanism is much more likely to be real.</p>
+
+<hr />
+
+<p>The sixth story is about a blood index that sharpens the prediction of dementia. A study in the journal Aging Cell followed 367,657 people aged 50 and over in the UK Biobank. The study tested the metabolic vulnerability index. The metabolic vulnerability index is a single score built from blood markers of inflammation and malnutrition.</p>
+
+<p>Over the follow-up, 10,470 people developed dementia. People in the highest quarter of the index had a 12 percent higher risk of dementia from any cause than people in the lowest quarter. Their risk of vascular dementia was 25 percent higher. Adding the index to a standard clinical risk model improved its predictions.</p>
+
+<p>The study also used a polygenic risk score. A polygenic risk score adds up the small effects of many gene variants. People with both a high index and a high genetic score had about three times the risk of dementia of the lowest group. The two risks added more than their separate effects would predict. A higher index also went with faster decline in thinking and with thinner regions of the brain’s cortex. The study is observational, so it shows association, not cause.</p>
+
+<p>The engineer’s lesson is about combining weak signals. Each measure alone moved the risk only a little. Combined, the inherited score and the present state of the body separated the people at highest risk. A model built on two independent signals often beats either signal tuned alone.</p>
+
+<hr />
+
+<p>The seventh story is about a research ship designed around underwater robots. The Scripps Institution of Oceanography, at the University of California San Diego, is building the California Coastal Research Vessel. Ocean News and Technology reported it on December 14. The ship is 125 feet long. The ship is due in late 2028, to replace the research vessel Robert Gordon Sproul, in service since 1981.</p>
+
+<p>The ship has a hybrid diesel-electric propulsion system with a battery bank. The battery covers peak loads and allows zero-emission operation in port. The ship’s sonars map the seafloor and measure currents and biomass in the water column. Dynamic positioning holds the ship over one spot for long periods. An acoustic navigation system deploys and tracks autonomous underwater vehicles.</p>
+
+<p>The ship carries 20 crew and scientists on missions of up to 11 days, or 40 students for a day. The ship is designed for up to 55 missions and 200 days at sea each year. The California state budget contributed $6.5 million.</p>
+
+<p>The engineer’s lesson is about the mother ship. An autonomous underwater vehicle navigates by sound, because radio and satellite signals do not travel far in water. So the ship that tracks the vehicle acoustically, and holds still above it, is part of the robot’s navigation system.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
 
 <ul>
-  <li>The Decoder: <a href="https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/">https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/</a></li>
-  <li>Hackster News: <a href="https://www.hackster.io/news/seeing-through-walls-with-wi-fi-00ca8402cecb">https://www.hackster.io/news/seeing-through-walls-with-wi-fi-00ca8402cecb</a></li>
-  <li>FLYING Magazine: <a href="https://www.flyingmag.com/autonomous-c208-cessna-caravan-simulated-casevac/">https://www.flyingmag.com/autonomous-c208-cessna-caravan-simulated-casevac/</a></li>
-  <li>U.S. Africa Command: <a href="https://www.africom.mil/article/37252/us-and-morocco-team-up-to-put-autonomous-casualty-evacuation-to-the-test">https://www.africom.mil/article/37252/us-and-morocco-team-up-to-put-autonomous-casualty-evacuation-to-the-test</a></li>
-  <li>Lidar News: <a href="https://lidarnews.com/rivian-r2-lidar-rap1-customer-deliveries-2027/">https://lidarnews.com/rivian-r2-lidar-rap1-customer-deliveries-2027/</a></li>
-  <li>InsideEVs: <a href="https://insideevs.com/news/818259/rivian-r2-lidar-six-months/">https://insideevs.com/news/818259/rivian-r2-lidar-six-months/</a></li>
-  <li>Lifespan.io: <a href="https://lifespan.io/a-potential-molecular-reason-why-exercise-improves-memory/">https://lifespan.io/a-potential-molecular-reason-why-exercise-improves-memory/</a></li>
-  <li>Nature Aging: <a href="https://www.nature.com/articles/s43587-026-01261-5">https://www.nature.com/articles/s43587-026-01261-5</a></li>
-  <li>Aging Cell: <a href="https://onlinelibrary.wiley.com/doi/10.1111/acel.70869">https://onlinelibrary.wiley.com/doi/10.1111/acel.70869</a></li>
-  <li>Ocean News and Technology: <a href="https://oceannews.com/news/science-technology/scripps-institution-of-oceanographys-ccrv-to-replace-rv-robert-gordon-sproul/">https://oceannews.com/news/science-technology/scripps-institution-of-oceanographys-ccrv-to-replace-rv-robert-gordon-sproul/</a></li>
+  <li>
+    <p>The Decoder:</p>
+
+    <p><a href="https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/">https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/</a></p>
+  </li>
+  <li>
+    <p>Hackster News:</p>
+
+    <p><a href="https://www.hackster.io/news/seeing-through-walls-with-wi-fi-00ca8402cecb">https://www.hackster.io/news/seeing-through-walls-with-wi-fi-00ca8402cecb</a></p>
+  </li>
+  <li>
+    <p>FLYING Magazine:</p>
+
+    <p><a href="https://www.flyingmag.com/autonomous-c208-cessna-caravan-simulated-casevac/">https://www.flyingmag.com/autonomous-c208-cessna-caravan-simulated-casevac/</a></p>
+  </li>
+  <li>
+    <p>U.S. Africa Command:</p>
+
+    <p><a href="https://www.africom.mil/article/37252/us-and-morocco-team-up-to-put-autonomous-casualty-evacuation-to-the-test">https://www.africom.mil/article/37252/us-and-morocco-team-up-to-put-autonomous-casualty-evacuation-to-the-test</a></p>
+  </li>
+  <li>
+    <p>Lidar News:</p>
+
+    <p><a href="https://lidarnews.com/rivian-r2-lidar-rap1-customer-deliveries-2027/">https://lidarnews.com/rivian-r2-lidar-rap1-customer-deliveries-2027/</a></p>
+  </li>
+  <li>
+    <p>InsideEVs:</p>
+
+    <p><a href="https://insideevs.com/news/818259/rivian-r2-lidar-six-months/">https://insideevs.com/news/818259/rivian-r2-lidar-six-months/</a></p>
+  </li>
+  <li>
+    <p>Lifespan.io:</p>
+
+    <p><a href="https://lifespan.io/a-potential-molecular-reason-why-exercise-improves-memory/">https://lifespan.io/a-potential-molecular-reason-why-exercise-improves-memory/</a></p>
+  </li>
+  <li>
+    <p>Nature Aging:</p>
+
+    <p><a href="https://www.nature.com/articles/s43587-026-01261-5">https://www.nature.com/articles/s43587-026-01261-5</a></p>
+  </li>
+  <li>
+    <p>Aging Cell:</p>
+
+    <p><a href="https://onlinelibrary.wiley.com/doi/10.1111/acel.70869">https://onlinelibrary.wiley.com/doi/10.1111/acel.70869</a></p>
+  </li>
+  <li>
+    <p>Ocean News and Technology:</p>
+
+    <p><a href="https://oceannews.com/news/science-technology/scripps-institution-of-oceanographys-ccrv-to-replace-rv-robert-gordon-sproul/">https://oceannews.com/news/science-technology/scripps-institution-of-oceanographys-ccrv-to-replace-rv-robert-gordon-sproul/</a></p>
+  </li>
 </ul>
 
 </div>

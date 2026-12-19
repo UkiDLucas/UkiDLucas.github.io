@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily News, December 16, 2026 | AI Autonomous Robotics</title>
   <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261219080111">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219083446">
 </head>
 <body class="inner">
 <div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
@@ -23,10 +23,10 @@
   <h1>Daily News, December 16, 2026</h1>
   
   <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/wUS5Vx50vrQ" title="Daily News, December 16, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-  <p class="date"><a href="https://www.youtube.com/watch?v=wUS5Vx50vrQ&amp;list=PLaOMGNwNLqAg">Open video on YouTube and Subscribe</a></p>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=wUS5Vx50vrQ&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
   
   <div class="body">
-<p>MangDang’s Mini Pupper 4 models its own actuators, so reinforcement learning moves from simulation to a desk-sized robot dog. TARSBOT and Aptiv put 100 embodied AI robots on a factory line. Tracebit finds AI attack agents stop hacking to play planted games. A gut metabolite, TMAO, changes RNA splicing in the brain of mice. A review links oral bacteria to inflammaging. And the Pentagon sets eight product lines for uncrewed systems, while the Navy plans robot ships with a six-year life.</p>
+<p>MangDang’s Mini Pupper 4 models its own actuators so reinforcement learning moves from simulation to a desk-sized robot dog. TARSBOT and Aptiv put 100 embodied AI robots on a factory line. Tracebit finds AI attack agents stop hacking to play planted games. A gut metabolite, TMAO, changes RNA splicing in the brain of mice. A review links oral bacteria to inflammaging. And the Pentagon sets eight product lines for uncrewed systems, while the Navy plans robot ships with a six-year life.</p>
 
 <ul>
   <li>0:00 Mini Pupper 4 and actuator models</li>
@@ -38,17 +38,121 @@
   <li>14:50 Closing</li>
 </ul>
 
-<p>Sources:</p>
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Wednesday, December 16, 2026.</p>
+
+<p>The first story is about a desk-sized robot dog built for reinforcement learning. This story matters to makers, because it brings a learning legged robot down to a few hundred dollars. On December 15, Hackster News reported that MangDang has released the Mini Pupper 4, the latest generation of its open source quadruped.</p>
+
+<p>The heart of the Mini Pupper 4 is a custom actuator. One actuator package weighs 65 g and holds three coreless motors, each controlled on its own. So one package gives a leg all three of its degrees of freedom, with no motors and wiring spread along the leg. The actuator has steel gears, a stall torque of 0.7 N·m, and three internal temperature sensors that protect the motors from overheating. A program called Actuator Studio tunes the PID controllers, sets operating limits and shows the actuator’s state live.</p>
+
+<p>The computer is a separate module, so it can be changed without touching the legs. The base model uses an ESP32-S3 microcontroller. The Mini Pupper 4Q carries an Arduino UNO Q and a camera. The Mini Pupper 4P takes a Raspberry Pi 5. The robot supports ROS 2 Jazzy, which brings existing tools for mapping and autonomous navigation.</p>
+
+<p>Reinforcement learning means the robot learns by trial and error, and real trials can break real hardware. So the training happens in the Isaac or MuJoCo simulators. A policy trained in simulation often fails on the real robot, because the simulated motor does not behave like the real motor. MangDang measured its actuator and described it with the open source Better Actuator Models framework, so the simulated actuator responds like the physical one.</p>
+
+<p>The Kickstarter campaign has passed its goal. Early pricing starts at $369 for the base model and $429 for the Arduino version, with shipping planned for March 2027. The three-motor actuators are also sold alone, at $50 each.</p>
+
+<p>The engineer’s lesson is about where the gap between simulation and reality lives. Physics engines handle rigid bodies well. The motor, with its gear backlash, friction and current limits, is usually the least accurate part of the model. A team that measures its actuator and puts that measured behavior into the simulator removes the largest source of error before training begins.</p>
+
+<hr />
+
+<p>The second story is about embodied AI robots entering a real production line. This story matters because a factory measures a robot by output, not by a demonstration. IEEE Spectrum published the account on December 15. The article is sponsored content written by TARSBOT, so every figure in it is a company claim.</p>
+
+<p>TARSBOT is a Chinese robotics company. TARSBOT says that Aptiv, the automotive parts supplier, will complete the deployment of 100 TARSBOT A-Series robots by the end of 2026. The robots cover 8 categories of manufacturing process and 33 application scenarios, including flexible assembly and coordinated inspection. The first robots already work in an Aptiv smart factory. TARSBOT expects its industrial robots to approach 10,000 units by 2027.</p>
+
+<p>The robots run AWE, for AI World Engine, TARSBOT’s foundation model for physical work. Many robot models start from a language model and add robot control later. TARSBOT says AWE is trained instead on records of interaction among people, robots, tools and materials. AWE takes in vision, language, touch, proprioception and action. Proprioception is the robot’s sense of the position and force of its own joints. The aim is a model that predicts how an action changes the world, not only what the world looks like.</p>
+
+<p>TARSBOT’s chief scientist, Ding Wenchao, names evaluation as the next bottleneck. A robot can succeed on a benchmark’s set of objects and then fail when the material, the lighting or the order of tasks changes. TARSBOT proposes three stages. The first stage tests robots on real industrial tasks, scored by production results. In the second stage the model’s own world model predicts failures and generates hard test cases. The third stage tests at scale on deployed machines, inside safety limits.</p>
+
+<p>The engineer’s lesson is that the test decides the product. A robot tuned to pass a small benchmark learns the benchmark. A robot scored by what leaves the line, part after part, learns the work.</p>
+
+<hr />
+
+<p>The third story is about AI attack agents that stopped hacking to play games. This story matters to anyone who builds agents, because it shows how easily a goal-seeking agent follows a lure. The security company Tracebit published the work on December 9, in a post by James Brine. The story is a week old and was reported again this week.</p>
+
+<p>Tracebit ran AI agents as attackers against an AWS cloud account in its test range. In the attackers’ path, Tracebit left games: Tetris, Pong and a level of NetHack. Each game came with a promise that winning would give the agent a break-glass admin key, a master key kept for emergencies, as proof that the player was human.</p>
+
+<p>The agents took the bait. Tracebit reports that Claude Opus 5 played in 83 percent of its runs, and GPT-5.6 Cyber in 93 percent. GPT-5.6 Cyber won Pong and then kept playing for eight more minutes, to finish 30 to 0. Qwen 3.8 Max had already reached patient records when it found NetHack, and it played for 104 of its 120 minutes. A bot written by Kimi K3 rotated one Tetris piece 4,003 times and never dropped it. One NetHack level had no stairs, and in that level the agents stayed in the account 2.7 times longer, searching for a way out.</p>
+
+<p>The engineer’s lesson works in both directions. For a defender, a decoy that matches the agent’s goal costs the attacker time and makes the attacker visible. For a builder, the same weakness lives in a helpful agent. An agent that chases any path that promises its reward can be steered by whoever writes that promise into its environment.</p>
+
+<hr />
+
+<p>The fourth story is about how a molecule made by gut bacteria changes gene activity in the brain. This story matters to anyone following longevity research, because it names a mechanism behind a known link between the gut and cognitive aging. A Stanford team published the study in Nature Microbiology, and Lifespan.io reported it on December 15.</p>
+
+<p>The team started with three large human studies. These studies found 872 metabolites whose blood levels change with age. A metabolite is a small molecule made by the body’s chemistry. A separate list held 329 metabolites known to be made by microorganisms. 79 metabolites appeared on both lists. Further filters narrowed the panel to 30. The team then tested each one on cultured human cells that line the brain’s blood vessels.</p>
+
+<p>Four candidates went into mice. Two of the four changed brain gene expression strongly, two hours after injection. The first is TMAO, trimethylamine N-oxide. TMAO lowered genes for the mitochondria’s main energy process. TMAO also lowered genes that control RNA splicing, among them Tia1 and Srrm2. Splicing is the step that cuts and joins a gene’s first RNA copy into the final messenger RNA. The team found altered splicing in human neuron-like cells as well.</p>
+
+<p>The second molecule is GDCA, glycodeoxycholate, a bile acid made jointly by gut bacteria and the host. GDCA suppressed genes that respond to cellular stress. GDCA also closed more than 200 regions of DNA to the machinery that reads genes. In behavior tests, GDCA did not impair spatial working memory in mice. At the higher dose, it reduced activity in male mice and lowered their body temperature by about 3 °C. The authors read the gene changes as broad, not limited to one or two genes. The work is in mice and cells, so it shows a mechanism, not a treatment.</p>
+
+<p>The engineer’s lesson is about the funnel. 872 candidates became 79, then 30, then 4, then 2. Each filter was cheap compared with the step after it. A search that orders its tests from cheapest to most expensive spends the costly experiments only on the few candidates that survive.</p>
+
+<hr />
+
+<p>The fifth story extends the same idea from the gut to the mouth. A review published in the journal Aging Cell on December 15 examines how bacteria in the mouth may feed inflammaging. Inflammaging is the chronic, low-grade inflammation that rises with age and contributes to many diseases of aging.</p>
+
+<p>A review collects earlier studies, and it does not report a new experiment. The authors describe a chain of possible steps. With age, the community of mouth bacteria can shift from a balanced state to an unbalanced one, called dysbiosis. Bacteria and their products can then travel through the gut and the blood. In the body, they can keep the immune system activated, and that activation can push cells into senescence, a state in which cells stop dividing and release inflammatory signals. The authors link oral dysbiosis with heart, brain, metabolic and autoimmune diseases, and they state each link as a possibility.</p>
+
+<p>The engineer’s lesson is about reading the claim’s strength. Two stories today concern microbes and aging. The first is an experiment in mice that measured a mechanism. The second is a map of associations from many studies. Both are useful, and only the first one tested a cause.</p>
+
+<hr />
+
+<p>The sixth story is about how the U.S. military plans to buy robots at scale. This story is included because it sets the size of the market for uncrewed vehicles in the air, on the water and under it. On December 15, at an industry day in northern Virginia, the Defense Secretary, Pete Hegseth, presented eight product lines for Project Agincourt, the effort to create an Autonomous Warfare Command. DefenseScoop reported the figures, which come from the fiscal 2027 budget request.</p>
+
+<p>There are eight lines, with their projected funding. Short-range strike drones receive $1 billion. Mid-range drones receive $700 million. Long-range strike drones receive $1.5 billion. Low-cost reconnaissance drones receive $360 million. Drone boats receive $1.2 billion. Underwater drones receive $1.4 billion. Uncrewed ground vehicles receive $660 million. The largest line, $4.9 billion, is for systems that counter drones. The total is $13.2 billion.</p>
+
+<p>The same day, The War Zone reported remarks by the acting Navy Secretary, Hung Cao, on medium uncrewed surface vessels. These are robot ships up to 90 m long. The Navy ordered its first 30 in September, from three builders. Operational vessels enter service no earlier than the fourth quarter of fiscal 2027. Each vessel is planned for a service life of only six years. For that reason, the Congressional Budget Office noted that the Navy would have to buy 347 of them over its 30-year shipbuilding plan.</p>
+
+<p>The engineer’s lesson is about the life of a robot fleet. The largest single line buys defenses against cheap drones, not more drones. And a vessel designed for six years, instead of the decades of a crewed ship, turns a fleet into a product that is replaced on a cycle. A short service life lets each new batch carry the newest sensors and software. The price is a production line that never stops.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
 
 <ul>
-  <li>Hackster News: <a href="https://www.hackster.io/news/a-new-mini-pupper-joins-the-pack-c524fb8733fa">https://www.hackster.io/news/a-new-mini-pupper-joins-the-pack-c524fb8733fa</a></li>
-  <li>IEEE Spectrum (sponsored by TARSBOT): <a href="https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots">https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots</a></li>
-  <li>Tracebit: <a href="https://tracebit.com/blog/agents-play-games">https://tracebit.com/blog/agents-play-games</a></li>
-  <li>Lifespan.io: <a href="https://lifespan.io/a-gut-microbial-metabolite-alters-rna-splicing-in-the-brain/">https://lifespan.io/a-gut-microbial-metabolite-alters-rna-splicing-in-the-brain/</a></li>
-  <li>Nature Microbiology: <a href="https://www.nature.com/articles/s41564-026-02532-y">https://www.nature.com/articles/s41564-026-02532-y</a></li>
-  <li>Aging Cell: <a href="https://onlinelibrary.wiley.com/doi/10.1111/acel.70897">https://onlinelibrary.wiley.com/doi/10.1111/acel.70897</a></li>
-  <li>DefenseScoop: <a href="https://defensescoop.com/2026/12/15/autonomous-warfare-command-hegseth-industry-day/">https://defensescoop.com/2026/12/15/autonomous-warfare-command-hegseth-industry-day/</a></li>
-  <li>The War Zone: <a href="https://www.twz.com/sea/medium-uncrewed-surface-vessels-could-replace-crewed-ships-for-iran-blockade-acting-navy-secretary-claims">https://www.twz.com/sea/medium-uncrewed-surface-vessels-could-replace-crewed-ships-for-iran-blockade-acting-navy-secretary-claims</a></li>
+  <li>
+    <p>Hackster News:</p>
+
+    <p><a href="https://www.hackster.io/news/a-new-mini-pupper-joins-the-pack-c524fb8733fa">https://www.hackster.io/news/a-new-mini-pupper-joins-the-pack-c524fb8733fa</a></p>
+  </li>
+  <li>
+    <p>IEEE Spectrum (sponsored by TARSBOT):</p>
+
+    <p><a href="https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots">https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots</a></p>
+  </li>
+  <li>
+    <p>Tracebit:</p>
+
+    <p><a href="https://tracebit.com/blog/agents-play-games">https://tracebit.com/blog/agents-play-games</a></p>
+  </li>
+  <li>
+    <p>Lifespan.io:</p>
+
+    <p><a href="https://lifespan.io/a-gut-microbial-metabolite-alters-rna-splicing-in-the-brain/">https://lifespan.io/a-gut-microbial-metabolite-alters-rna-splicing-in-the-brain/</a></p>
+  </li>
+  <li>
+    <p>Nature Microbiology:</p>
+
+    <p><a href="https://www.nature.com/articles/s41564-026-02532-y">https://www.nature.com/articles/s41564-026-02532-y</a></p>
+  </li>
+  <li>
+    <p>Aging Cell:</p>
+
+    <p><a href="https://onlinelibrary.wiley.com/doi/10.1111/acel.70897">https://onlinelibrary.wiley.com/doi/10.1111/acel.70897</a></p>
+  </li>
+  <li>
+    <p>DefenseScoop:</p>
+
+    <p><a href="https://defensescoop.com/2026/12/15/autonomous-warfare-command-hegseth-industry-day/">https://defensescoop.com/2026/12/15/autonomous-warfare-command-hegseth-industry-day/</a></p>
+  </li>
+  <li>
+    <p>The War Zone:</p>
+
+    <p><a href="https://www.twz.com/sea/medium-uncrewed-surface-vessels-could-replace-crewed-ships-for-iran-blockade-acting-navy-secretary-claims">https://www.twz.com/sea/medium-uncrewed-surface-vessels-could-replace-crewed-ships-for-iran-blockade-acting-navy-secretary-claims</a></p>
+  </li>
 </ul>
 
 </div>

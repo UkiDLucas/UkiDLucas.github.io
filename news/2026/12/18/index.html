@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily News, December 18, 2026 | AI Autonomous Robotics</title>
   <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261219080111">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219083446">
 </head>
 <body class="inner">
 <div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
@@ -23,7 +23,7 @@
   <h1>Daily News, December 18, 2026</h1>
   
   <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/i2bFWY5E71s" title="Daily News, December 18, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-  <p class="date"><a href="https://www.youtube.com/watch?v=i2bFWY5E71s&amp;list=PLaOMGNwNLqAg">Open video on YouTube and Subscribe</a></p>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=i2bFWY5E71s&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
   
   <div class="body">
 <p>Mistral releases two open-weight models, Nano and Flash. Physical Intelligence stretches robot tasks from seconds to minutes. Lute, with offices in Warsaw and California, gives robots a sense of touch. macOS boots on a Raspberry Pi 5. X Square trains robots from human demonstrations. Researchers describe a feedback loop of aging in the kidney. An AI sensor looks for hidden bleeding. And two spacecraft separate at Mercury.</p>
@@ -40,25 +40,199 @@
   <li>16:21 Closing</li>
 </ul>
 
-<p>Sources:</p>
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Friday, December 18, 2026.</p>
+
+<p>The first story is about two new AI models that anyone can download. This story matters because a downloadable model can run on computers you control, at a cost you can calculate. Mistral, an AI company in France, released both models yesterday as previews. Mistral pretrained the two models together with Nvidia.</p>
+
+<p>The smaller model is Mistral 5 Nano. Nano has 95 billion parameters, and about 7 billion of them are active for each token. The larger model is Mistral 5 Flash. Flash has 422 billion parameters, with about 24 billion active. This design is called a mixture of experts. The model holds many small networks, and each token uses only a few of them.</p>
+
+<p>Both models read text and images, and both accept 1 million tokens of context. A token is a piece of a word. Mistral lists Nano as running on a single Nvidia H100 graphics processor. Flash needs eight of those processors, or a smaller number of newer ones.</p>
+
+<p>On the Artificial Analysis Intelligence Index, an independent scale, Flash scores 40.4. Mistral reports that the newest DeepSeek Flash model scores 40.6. Mistral also reports strong results on its own coding tests. Those tests are the company’s and have not been checked by others.</p>
+
+<p>The license is a modified MIT license. Most people and companies can use the weights for free. A company with more than $1 billion of yearly revenue needs a separate agreement, and so does a company that sells the model as a service. Through Mistral’s own service, Flash costs $0.21 per million input tokens and $0.60 per million output tokens. Nano costs half as much.</p>
+
+<p>The engineer’s lesson is about the two parameter counts. The active count governs the arithmetic for each token, and the total count governs the memory. Nano computes like a 7 billion parameter model and needs memory like a 95 billion parameter model. Size the memory first.</p>
+
+<hr />
+
+<p>The second story is about how long a robot can work on one task. This story matters because a household or factory job takes minutes, and most robot models lose the thread within seconds. Physical Intelligence, a robotics AI company in San Francisco, announced a model called π1 two days ago.</p>
+
+<p>The π1 model has 8 billion parameters. The company started from an 8 billion parameter Qwen3 language model and trained the vision part from scratch. Robot actions were part of the training from the start, together with text, images and video. Most earlier robot models added actions to a finished vision and language model.</p>
+
+<p>The model works on two levels. One level chooses the next small goal of the task. The other level plans the next movements. The two levels run at different speeds.</p>
+
+<p>The company measures the length of a task by the time an expert human operator needs for the same task. The question is how long that task can be while the robot still completes half of the work. For π1 the answer is 6 minutes and 53 seconds. For the company’s previous model, π0.7, the answer is 39 seconds. These are the company’s own tests, and no independent group has repeated them.</p>
+
+<p>The company also reports that π1 did better than 90 percent of the work on two robots it had not been trained on, in simple manipulation tasks. The company calls π1 an early demonstration. It says that complex long tasks on unfamiliar robots remain an open problem. Developers can apply for access, and no downloadable weights were announced. Along with the model, the company announced $1.5 billion of new funding.</p>
+
+<p>The engineer’s lesson is to measure a robot by the length of the job. A success rate on a ten second motion says little about a ten minute job. Each step can fail, and the failures add up. Test the whole job, and record where the robot loses its place.</p>
+
+<hr />
+
+<p>The third story comes from Poland. Lute, a company with offices in Warsaw and in San Mateo, California, is building AI that gives robots a sense of touch. The company announced 17.2 million euros of early funding three weeks ago, on November 26. This story is included because a camera alone cannot tell how hard a gripper is squeezing.</p>
+
+<p>Lute was founded in January of this year. The chief executive is Paweł Budzianowski, who earlier led AI work at PolyAI, a voice AI company. The chief technology officer is Krzysztof Walas, a robotics researcher from Poland.</p>
+
+<p>The first model is called Lute-0. The model reads video from a camera on the robot’s wrist, the task instruction, and data from soft touch sensors. From these inputs the model predicts what happens next and chooses the next movement. When a task goes wrong, the software pauses the robot and hands control to a human operator. The corrected run then becomes training data.</p>
+
+<p>Lute says its models already work at a large European distributor of car parts. The company does not name the customer, and it has published no benchmark figures.</p>
+
+<p>The engineer’s lesson is about the sensor. A wrist camera shows where the object is. A touch sensor shows contact, pressure and slip, which the gripper often hides from the camera. When a robot keeps failing at contact, add a measurement before adding a larger model.</p>
+
+<hr />
+
+<p>The fourth story is for makers. A developer who uses the name cam396 has started macOS, Apple’s desktop operating system, directly on a Raspberry Pi 5. Hackaday reported the project today. This story matters because it shows what one patient builder can do with a system that was never meant to leave its own hardware.</p>
+
+<p>The project is called Project Malum. It runs macOS 27.2.1 on the four processor cores of the Raspberry Pi 5, with no virtual machine. A tool rewrites Apple’s kernel before startup, so that the kernel can talk to the Raspberry Pi’s hardware. New drivers handle the storage, the network, the USB ports and the graphics processor.</p>
+
+<p>The desktop appears over HDMI. A USB keyboard and mouse work, and so does wired Ethernet. The author lists many faults. Some transparent parts of the screen are drawn in the wrong place. Signing in with an Apple account is untested. The video shown by Jeff Geerling has a window moving at about 2 frames per second.</p>
+
+<p>The project turns off several of Apple’s security protections. The author advises running it only on a Raspberry Pi with nothing that needs protecting. The repository contains no Apple software, so each user must download macOS from Apple. The project’s own tools are open under the MIT license.</p>
+
+<p>The engineer’s lesson is about the boundary between software and hardware. An operating system expects certain addresses, timers and interrupts. Whoever can name each of those expectations can replace them one at a time. The same method applies when old software must run on a new board.</p>
+
+<hr />
+
+<p>The fifth story is about teaching robots without using a robot. This story matters because collecting examples on real robots is slow and costly. X Square Robot, a Chinese robotics company, introduced a system yesterday called XRZero-G1.</p>
+
+<p>A person wears a small tracking unit on the head and holds two tracked grippers. The system records the views from the head and the wrists, the motion of both hands and the state of the grippers. The person simply does the task. The recordings are then used to train the robot’s model for that task, with no demonstration on the robot itself.</p>
+
+<p>The company reports 80 percent success on four tasks that need firm contact, and 93.3 percent on six tabletop tasks. On eight tasks that need the whole body to move, success was 63.75 percent. All of these figures are the company’s own.</p>
+
+<p>One limit is important. The robot-free claim covers only the last stage, the training for a new task. The base model underneath was trained earlier, and that earlier training can include data from real robots.</p>
+
+<p>The company has published a 100 hour sample of its recordings and a viewer for them.</p>
+
+<p>The engineer’s lesson is that the recording device is part of the robot design. The closer the human grippers match the robot’s grippers, the less the model has to translate. Design the data tool and the robot hand together.</p>
+
+<hr />
+
+<p>The sixth story is about a loop that drives aging in the kidney. This story matters to longevity research, because a loop can keep damage growing after the first injury has passed. The study appears in the journal Cell Reports, and Lifespan.io described it yesterday.</p>
+
+<p>Some cells stop dividing but do not die. These cells are called senescent cells. Senescent cells release signals that cause inflammation. Macrophages are immune cells that clear debris and help tissue repair. The signals push macrophages into an inflammatory state.</p>
+
+<p>The team found that the effect runs in both directions. Inflamed macrophages pushed healthy human kidney cells toward senescence. So each kind of cell makes the other worse.</p>
+
+<p>In old mice, a drug called navitoclax removed senescent cells. After treatment the repairing macrophages outnumbered the inflammatory ones. Navitoclax is known to lower the number of blood platelets, so it is not a safe home remedy. A second treatment, a form of a growth factor called CSF-1, reduced scarring in injured mouse kidneys. A protein on macrophages, called MerTK, was needed for the benefit.</p>
+
+<p>These results come from mice and from cells. Only a clinical trial can show whether either treatment helps patients.</p>
+
+<p>The engineer’s lesson is to look for the feedback loop. When a fault keeps growing after its cause is gone, two parts are usually feeding each other. Breaking either side of the loop can be enough.</p>
+
+<hr />
+
+<p>The seventh story is about an AI system that looks for hidden bleeding. This story matters because internal bleeding can stay invisible until the pulse and blood pressure finally change. The Defense Innovation Unit, part of the US Department of Defense, has selected Sempulse, a company in Texas, to develop a prototype further.</p>
+
+<p>The device is called HaloCRM. A sensor clips to the ear, and an electrode sticks to the neck. The whole system weighs 17 g and can be put on in seven seconds. Vital signs appear on a phone or tablet 15 seconds later.</p>
+
+<p>The second part is an algorithm developed by the US Army. The algorithm is called compensatory reserve measurement. When a person loses blood, the body compensates for a while, and blood pressure can look normal. The algorithm reads the shape of the pulse wave and estimates how much of that reserve is left. A 2026 Army study reports a determination within 18.3 minutes, before the vital signs gave a warning.</p>
+
+<p>The sensor is cleared by the US Food and Drug Administration to measure vital signs. The bleeding algorithm in this device is not yet cleared. Two other teams were also selected, Maelstrom Dynamics and the Mayo Clinic.</p>
+
+<p>The engineer’s lesson is that a late symptom can hide an early signal. Blood pressure is the controlled quantity, so the body holds it steady as long as it can. To see trouble early in any controlled system, measure how hard the controller is working.</p>
+
+<hr />
+
+<p>The eighth story is from Mercury. Two spacecraft that traveled there joined together have now separated. This story matters because no mission has worked at Mercury with two orbiters before. The European Space Agency, ESA, announced the separation on December 10.</p>
+
+<p>The mission is called BepiColombo. One orbiter is European, and the other, named Mio, belongs to JAXA, the Japanese space agency. The mission launched in 2018 and entered orbit around Mercury on November 21. A software problem cut that engine burn short, and later burns completed the work.</p>
+
+<p>On the night of December 9, a blade cut the wire that held the two orbiters together, and a spring pushed them apart. The separation happened 8,847 km above the surface of Mercury. Radio signals then showed that both spacecraft were working.</p>
+
+<p>The European orbiter carries cameras and spectrometers to study the surface. Mio studies the magnetic field and the particles around the planet. The European orbiter now moves to an orbit between 480 km and 1,500 km high, expected in March. Science work by both spacecraft begins in April 2027.</p>
+
+<p>The engineer’s lesson is about plans with room for a fault. The insertion burn stopped early, and the mission still reached its goal because more burns were possible. A design that can finish a job in a second attempt is worth more than one that must succeed in the first.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
 
 <ul>
-  <li>Mistral: <a href="https://mistral.ai/news/mistral-5/">https://mistral.ai/news/mistral-5/</a></li>
-  <li>Hugging Face, Nano: <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview</a></li>
-  <li>Hugging Face, Flash: <a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview">https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview</a></li>
-  <li>The Next Web: <a href="https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia">https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia</a></li>
-  <li>SiliconANGLE: <a href="https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/">https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/</a></li>
-  <li>Securities.io: <a href="https://www.securities.io/physical-intelligence-introduces-pi-1-for-longer-autonomous-robot-tasks/">https://www.securities.io/physical-intelligence-introduces-pi-1-for-longer-autonomous-robot-tasks/</a></li>
-  <li>The Recursive: <a href="https://www.therecursive.com/polish-american-physical-ai-startup-lute-raises-eur17-2m-to-give-robots-a-sense-of-touch/">https://www.therecursive.com/polish-american-physical-ai-startup-lute-raises-eur17-2m-to-give-robots-a-sense-of-touch/</a></li>
-  <li>Lute: <a href="https://www.lute.one/">https://www.lute.one/</a></li>
-  <li>Hackaday: <a href="https://hackaday.com/2026/12/18/fresh-baked-apple-pi-brings-back-hackintosh/">https://hackaday.com/2026/12/18/fresh-baked-apple-pi-brings-back-hackintosh/</a></li>
-  <li>Project Malum: <a href="https://github.com/Cam396/ProjectMalum">https://github.com/Cam396/ProjectMalum</a></li>
-  <li>TechNode: <a href="https://technode.com/2026/12/17/x-square-unveils-xrzero-g1-to-train-robots-directly-from-human-movements/">https://technode.com/2026/12/17/x-square-unveils-xrzero-g1-to-train-robots-directly-from-human-movements/</a></li>
-  <li>XRZero-G1 code: <a href="https://github.com/X-Square-Robot/XRZero-G1">https://github.com/X-Square-Robot/XRZero-G1</a></li>
-  <li>Lifespan.io: <a href="https://lifespan.io/reversing-a-feedback-loop-of-kidney-senescence/">https://lifespan.io/reversing-a-feedback-loop-of-kidney-senescence/</a></li>
-  <li>Cell Reports: <a href="https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01484-1">https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01484-1</a></li>
-  <li>DefenseScoop: <a href="https://defensescoop.com/2026/12/17/ai-medical-triage-device-sempulse-army-diu/">https://defensescoop.com/2026/12/17/ai-medical-triage-device-sempulse-army-diu/</a></li>
-  <li>ESA: <a href="https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury">https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury</a></li>
+  <li>
+    <p>Mistral:</p>
+
+    <p><a href="https://mistral.ai/news/mistral-5/">https://mistral.ai/news/mistral-5/</a></p>
+  </li>
+  <li>
+    <p>Hugging Face, Nano:</p>
+
+    <p><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview</a></p>
+  </li>
+  <li>
+    <p>Hugging Face, Flash:</p>
+
+    <p><a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview">https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview</a></p>
+  </li>
+  <li>
+    <p>The Next Web:</p>
+
+    <p><a href="https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia">https://thenextweb.com/news/mistral-5-nano-flash-open-weight-nvidia</a></p>
+  </li>
+  <li>
+    <p>SiliconANGLE:</p>
+
+    <p><a href="https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/">https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/</a></p>
+  </li>
+  <li>
+    <p>Securities.io:</p>
+
+    <p><a href="https://www.securities.io/physical-intelligence-introduces-pi-1-for-longer-autonomous-robot-tasks/">https://www.securities.io/physical-intelligence-introduces-pi-1-for-longer-autonomous-robot-tasks/</a></p>
+  </li>
+  <li>
+    <p>The Recursive:</p>
+
+    <p><a href="https://www.therecursive.com/polish-american-physical-ai-startup-lute-raises-eur17-2m-to-give-robots-a-sense-of-touch/">https://www.therecursive.com/polish-american-physical-ai-startup-lute-raises-eur17-2m-to-give-robots-a-sense-of-touch/</a></p>
+  </li>
+  <li>
+    <p>Lute:</p>
+
+    <p><a href="https://www.lute.one/">https://www.lute.one/</a></p>
+  </li>
+  <li>
+    <p>Hackaday:</p>
+
+    <p><a href="https://hackaday.com/2026/12/18/fresh-baked-apple-pi-brings-back-hackintosh/">https://hackaday.com/2026/12/18/fresh-baked-apple-pi-brings-back-hackintosh/</a></p>
+  </li>
+  <li>
+    <p>Project Malum:</p>
+
+    <p><a href="https://github.com/Cam396/ProjectMalum">https://github.com/Cam396/ProjectMalum</a></p>
+  </li>
+  <li>
+    <p>TechNode:</p>
+
+    <p><a href="https://technode.com/2026/12/17/x-square-unveils-xrzero-g1-to-train-robots-directly-from-human-movements/">https://technode.com/2026/12/17/x-square-unveils-xrzero-g1-to-train-robots-directly-from-human-movements/</a></p>
+  </li>
+  <li>
+    <p>XRZero-G1 code:</p>
+
+    <p><a href="https://github.com/X-Square-Robot/XRZero-G1">https://github.com/X-Square-Robot/XRZero-G1</a></p>
+  </li>
+  <li>
+    <p>Lifespan.io:</p>
+
+    <p><a href="https://lifespan.io/reversing-a-feedback-loop-of-kidney-senescence/">https://lifespan.io/reversing-a-feedback-loop-of-kidney-senescence/</a></p>
+  </li>
+  <li>
+    <p>Cell Reports:</p>
+
+    <p><a href="https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01484-1">https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01484-1</a></p>
+  </li>
+  <li>
+    <p>DefenseScoop:</p>
+
+    <p><a href="https://defensescoop.com/2026/12/17/ai-medical-triage-device-sempulse-army-diu/">https://defensescoop.com/2026/12/17/ai-medical-triage-device-sempulse-army-diu/</a></p>
+  </li>
+  <li>
+    <p>ESA:</p>
+
+    <p><a href="https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury">https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury</a></p>
+  </li>
 </ul>
 
 </div>

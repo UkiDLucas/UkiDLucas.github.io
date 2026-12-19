@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily News, December 17, 2026 | AI Autonomous Robotics</title>
   <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261219080111">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219083446">
 </head>
 <body class="inner">
 <div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
@@ -23,10 +23,10 @@
   <h1>Daily News, December 17, 2026</h1>
   
   <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/c0PLc-MXYdw" title="Daily News, December 17, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-  <p class="date"><a href="https://www.youtube.com/watch?v=c0PLc-MXYdw&amp;list=PLaOMGNwNLqAg">Open video on YouTube and Subscribe</a></p>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=c0PLc-MXYdw&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
   
   <div class="body">
-<p>Yaak’s 50-million-parameter model scores on a level with a 2-billion-parameter Nvidia model in a driving simulator, by the company’s own test. Agility Robotics shows what a Digit humanoid costs to build. AMD buys Robotec.ai, a robot simulation company in Warsaw, Poland. An ESP32-S3 bridge gives Google Stadia controllers a second life. Purdue prints a wearable sensor from paper waste. Phosphocholine slows ovarian aging in mice. ESA’s Hera flies arcs around a double asteroid. And Europe begins work on its own crewed spacecraft.</p>
+<p>Yaak’s 50 million parameter model scores level with a 2 billion parameter Nvidia model in a driving simulator, by the company’s own test. Agility Robotics shows what a Digit humanoid costs to build. AMD buys Robotec.ai, a robot simulation company in Warsaw, Poland. An ESP32-S3 bridge gives Google Stadia controllers a second life. Purdue prints a wearable sensor from paper waste. Phosphocholine slows ovarian aging in mice. ESA’s Hera flies arcs around a double asteroid. And Europe begins work on its own crewed spacecraft.</p>
 
 <ul>
   <li>0:00 A small driving model</li>
@@ -40,24 +40,192 @@
   <li>17:23 Closing</li>
 </ul>
 
-<p>Sources:</p>
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Thursday, December 17, 2026.</p>
+
+<p>The first story is about a small AI model that drives as well as a much larger one in simulation. This story matters to anyone who builds robots, because a small model can run on the computer a robot already carries. Yaak, a physical AI company in Berlin, Germany, published the result on December 9, and the trade press reported it yesterday.</p>
+
+<p>The Yaak model is called rmind, and it has 50 million parameters. Yaak compared rmind with Alpamayo 2 Edge, an open driving model from Nvidia with 2 billion parameters. The test was AlpaSim, Nvidia’s own open source simulator, with 441 driving scenes. The test is closed-loop. The model steers, the simulated world responds, and the model has to live with the result of its own decision.</p>
+
+<p>The rmind model scored 73.2. Alpamayo 2 Edge scored 71.5. Both figures come from Yaak, and Yaak ran the Nvidia model itself, so this is a company claim and not an independent result. Neither report describes a test on a real road.</p>
+
+<p>The inputs to rmind are few. The model receives camera images, the present speed, and the route, in the form of turn-by-turn directions. A transformer reads these inputs in the order of time. The output is the path of the vehicle for the next 6.4 seconds. The route matters a great deal. A version with one camera and no route scored 61.7.</p>
+
+<p>Yaak lists the rmind code as open source under the Apache 2.0 license. The project page does not say that the trained weights are published. Yaak also runs the model on a pallet jack, and warehouse tests are the next step.</p>
+
+<p>The engineer’s lesson is to size the model to the task. A large model carries knowledge of language and of the wide world, and steering along a known route uses little of that knowledge. Before buying a larger computer for a robot, test how small the model can be.</p>
+
+<hr />
+
+<p>The second story is about what a humanoid robot costs to build. This story matters because humanoid companies rarely publish their costs. Agility Robotics began trading on the Nasdaq in November, and yesterday Agility gave its first public earnings report. The Robot Report covered the call.</p>
+
+<p>Agility makes Digit, a humanoid that works in warehouses and factories. Agility expects the new Digit 5 to cost $150,000 to produce at launch. At a rate of 1,000 robots a year, Agility expects the cost to fall to $75,000. At 10,000 robots a year, the target is $30,000. These last two figures are forecasts.</p>
+
+<p>Customers do not need to buy the robot. Agility offers Digit as a service for about $100,000 a year, depending on the task. The robot is designed to work across three shifts a day, with time for charging included.</p>
+
+<p>The business is still at its beginning. Agility expects $183 million of expenses in 2026, and its chief financial officer, Michael Beer, called the year’s revenue fairly negligible. Agility also reports $300 million in committed orders, which depend on contract milestones and product features. Digit robots have worked more than 80,000 hours in customer facilities.</p>
+
+<p>Actuators are 25 percent of the cost of Digit’s parts. An actuator is the motor, the gears and the electronics that move one joint. Agility wants to license its actuators to other robot makers. More buyers would mean more units, and more units would lower the price Agility pays.</p>
+
+<p>The engineer’s lesson is about the joint. A humanoid has dozens of joints, so the actuator is the part it repeats most. When one part repeats many times in a machine, the design of that part decides the cost of the machine. Selling the part to others is one way to reach volume before the robot does.</p>
+
+<hr />
+
+<p>The third story comes from Poland. AMD, the chip company, has acquired Robotec.ai, a company in Warsaw that builds simulation for robots. AMD announced the purchase on December 7, so the news is ten days old. This story is included because it shows where chip companies now compete for robotics.</p>
+
+<p>Robotec.ai is led by its co-founder, Michał Niezgoda. The company builds digital twins. A digital twin is a simulated copy of a real place or a real machine. The company’s customers include the Swedish mining company Boliden. The published projects of Robotec.ai use the open source Robot Operating System, ROS 2, and the Open 3D Engine.</p>
+
+<p>Robotec.ai also offers hardware-in-the-loop testing. In this method the robot’s real computer is connected to a simulated world. The computer receives simulated camera and lidar data, and it answers with real commands. So a team measures the real delay and the real load of the processor, before the robot exists.</p>
+
+<p>Salil Raje, who leads AMD’s adaptive and embedded computing group, gave the reason for the purchase. Customers will be able to see in simulation how their software runs on different AMD hardware, before they commit to a design. AMD did not disclose the price.</p>
+
+<p>The engineer’s lesson is about the order of decisions. The computer is often chosen early, from a data sheet, and the software is written later. Hardware-in-the-loop testing reverses that order. The software runs first on several candidate boards, and the measured delay selects the board.</p>
+
+<hr />
+
+<p>The fourth story is for makers. Lars Englund has built a small bridge that gives Google’s Stadia game controllers a second life. Hackaday reported the project today. This story matters because the method works for many devices whose company has stopped supporting them.</p>
+
+<p>Google closed the Stadia game service in 2023. Afterwards Google released firmware that turned the controller into an ordinary Bluetooth controller. Two problems remained on Windows. Some games look only for an Xbox controller and ignore any other. And the rumble motors do not work through the generic driver.</p>
+
+<p>Englund did not open the controller, because the case is very difficult to open. He built a receiver from a Seeed Studio XIAO ESP32S3, a board the size of a thumbnail. One side of the bridge speaks Bluetooth Low Energy to as many as four Stadia controllers. The other side is a USB device that describes itself to Windows as an Xbox 360 wireless receiver. Windows then loads the Xbox driver it already has, and nothing needs to be installed.</p>
+
+<p>Rumble works, and the battery level is visible. Pressing the Stadia button wakes a sleeping computer. A web page in the Chrome or Edge browser loads the firmware and pairs the controllers. The code is open under the MIT license. The bridge supports Windows 10 and 11 only.</p>
+
+<p>The engineer’s lesson is about where to place a repair. When a device cannot be changed, and the computer’s software cannot be changed, put a translator between them. A microcontroller with a radio on one side and USB on the other can present an old device as one the computer already knows.</p>
+
+<hr />
+
+<p>The fifth story is about a sensor ink made from paper waste. This story matters to anyone who prints electronics, because the ink uses water instead of harsh solvents. Purdue University in Indiana announced the work on December 2, and Adafruit brought it to makers yesterday. The study is in the journal Advanced Materials. Its first author is Robert Ccorahua, in the laboratory of Professor Wenzhuo Wu.</p>
+
+<p>The material is lignin, the substance that makes wood stiff. Paper mills remove lignin from wood and have few valuable uses for it. Lignin barely disperses in water, and that has kept it out of water-based inks.</p>
+
+<p>The Purdue ink has two helpers. Urea helps the lignin spread through the water. Gelatin holds the film together after it dries. The ink carries 100 mg of lignin in each milliliter of water, about 100 times more than earlier work reported. A blade then spreads the ink into a thin film.</p>
+
+<p>The film becomes a triboelectric sensor. Triboelectric means that two materials exchange electric charge when they touch and separate. A balloon rubbed on hair does the same. When skin touches the lignin film, the film takes electrons from the skin. Each small movement of the skin then produces a signal, with no battery in the sensing film itself. On the wrist, the sensor recorded the pulse wave of the artery. Its output current was four to six times higher than that of films made from alginate or gelatin.</p>
+
+<p>The work is at an early stage. Purdue says that sweat, motion, long wear and differences between people still need testing.</p>
+
+<p>The engineer’s lesson is that the solvent decides where a material can be used. The sensing property of lignin was already known. Water makes the process safe for a simple workshop and for a large coating machine.</p>
+
+<hr />
+
+<p>The sixth story is about a nutrient and the aging of the ovary. This story matters to longevity research, because the ovary ages decades earlier than most other organs. The study appeared yesterday in the journal Aging Cell, from a team led by Ying Chen and Tong Wu. This account rests on the published abstract.</p>
+
+<p>The molecule is phosphocholine. Cells use phosphocholine to build the membranes that surround them. The team found less phosphocholine in the ovaries of older women, and less around certain egg follicles in aged mice.</p>
+
+<p>The team then gave phosphocholine to aged mice, and measures of their hormones and follicles improved. In fruit flies near the end of their reproductive life, phosphocholine improved fertility.</p>
+
+<p>The proposed mechanism is protection from ferroptosis. Ferroptosis is a form of cell death that depends on iron, in which the fats of the cell membrane are damaged by oxidation. In mouse ovarian cells, phosphocholine reduced that damage. When the team lowered a protein called AIFM2, the protection became weaker. So AIFM2 appears to be part of the path.</p>
+
+<p>The human evidence is of a different kind. Among 140,259 women in the UK Biobank, higher blood levels of related molecules, total cholines and phosphatidylcholines, went together with a later menopause. That is an association. No woman in this study was given phosphocholine.</p>
+
+<p>The engineer’s lesson is to check what was measured. The mice received phosphocholine. The women’s blood was measured for cholines as a group. The two results point in the same direction, and they are not the same measurement.</p>
+
+<hr />
+
+<p>The seventh story is about a spacecraft flying beside an asteroid too small to orbit. The European Space Agency, ESA, published new images from its Hera mission today. This story matters because Hera is the follow-up to the first test of planetary defense.</p>
+
+<p>In September 2022, NASA’s DART spacecraft struck Dimorphos on purpose and changed its orbit. Dimorphos is an asteroid 151 m wide. It circles a larger asteroid, Didymos, which is 730 m wide. Hera is there to measure what the impact did. The largest unknowns are the mass of Dimorphos and the shape of the crater.</p>
+
+<p>Last week Hera began its detailed study, at a distance of 13 to 25 km. The gravity of the two asteroids is too weak for an ordinary orbit. So Hera flies past them in a long arc, covering about 12 cm each second. That is far slower than a person walks. Every three or four days Hera fires its thrusters, turns back and begins the next arc. Seen from outside, the path has the shape of a bow tie.</p>
+
+<p>On December 13, from about 17 km, Hera photographed Dimorphos with the DART crater partly in shadow. In January, Hera will release two CubeSats, each the size of a shoebox. The first, Milani, will map the minerals and the dust. The second, Juventas, carries a radar that looks up to 100 m inside the asteroid, and at the end it will attempt to land.</p>
+
+<p>The engineer’s lesson is about moving safely near something poorly known. Hera’s arcs are passes, not orbits. The distance shrinks in steps, and the close work goes to two small and less costly spacecraft. The same order suits a robot approaching any object it has not yet measured.</p>
+
+<hr />
+
+<p>The eighth story is about Europe’s own way to carry people to space. On December 15, in Rome, ESA’s member states agreed to begin preparing a European crewed spacecraft. This story matters because European astronauts have always flown on American or Russian vehicles.</p>
+
+<p>The decision moves 260 million euros that was already committed to exploration. 100 million euros pays for studies and technology for the crewed spacecraft. The plan uses Ariane 6 as the reference rocket. Another 100 million euros is for robotic work on the Moon, including a pair of missions with Japan called Luna Bridge. The last 60 million euros is for service modules of NASA’s Orion spacecraft.</p>
+
+<p>This is a beginning, and not an approved program. ESA states that the full program still needs a decision by ministers in 2028. Aerospace Global News reports a first flight by 2036 and a cost of about 10 billion euros, an estimate by ESA’s director general, Josef Aschbacher.</p>
+
+<p>The engineer’s lesson is about spending in stages. 100 million euros is about one percent of the estimated cost. That first step buys designs and tests, and those turn an estimate into a number the ministers can judge. A large project is safer when each payment buys the knowledge needed for the next decision.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
 
 <ul>
-  <li>Robotics and Automation News: <a href="https://roboticsandautomationnews.com/2026/12/16/yaak-smaller-ai-model-matched-nvidia-model-reproduction-driving-benchmark/108819/">https://roboticsandautomationnews.com/2026/12/16/yaak-smaller-ai-model-matched-nvidia-model-reproduction-driving-benchmark/108819/</a></li>
-  <li>Yaak: <a href="https://yaak.ai/blog/introducing-rmind-efficient-physical-ai">https://yaak.ai/blog/introducing-rmind-efficient-physical-ai</a></li>
-  <li>Yaak code: <a href="https://github.com/yaak-ai/rmind">https://github.com/yaak-ai/rmind</a></li>
-  <li>The Robot Report: <a href="https://www.therobotreport.com/agility-robotics-expects-183m-in-expenses-in-2026-with-negligible-revenue/">https://www.therobotreport.com/agility-robotics-expects-183m-in-expenses-in-2026-with-negligible-revenue/</a></li>
-  <li>AMD: <a href="https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/">https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/</a></li>
-  <li>Evertiq: <a href="https://evertiq.com/design/2026-12-08-amd-acquires-polish-robotics-simulation-company-robotecai">https://evertiq.com/design/2026-12-08-amd-acquires-polish-robotics-simulation-company-robotecai</a></li>
-  <li>Robotec.ai: <a href="https://robotec.ai/">https://robotec.ai/</a></li>
-  <li>Hackaday: <a href="https://hackaday.com/2026/12/17/a-bluetooth-bridge-for-google-stadia-controllers/">https://hackaday.com/2026/12/17/a-bluetooth-bridge-for-google-stadia-controllers/</a></li>
-  <li>Stadia bridge code: <a href="https://github.com/larsenglund/stadia-s3-bridge">https://github.com/larsenglund/stadia-s3-bridge</a></li>
-  <li>Adafruit: <a href="https://blog.adafruit.com/2026/12/16/turning-lignin-into-electronic-ink-for-wearable-health-sensors/">https://blog.adafruit.com/2026/12/16/turning-lignin-into-electronic-ink-for-wearable-health-sensors/</a></li>
-  <li>Purdue University: <a href="https://www.purdue.edu/newsroom/2026/Q4/purdue-formulation-turns-lignin-into-electronic-ink-for-wearable-health-sensors">https://www.purdue.edu/newsroom/2026/Q4/purdue-formulation-turns-lignin-into-electronic-ink-for-wearable-health-sensors</a></li>
-  <li>Aging Cell: <a href="https://onlinelibrary.wiley.com/doi/10.1111/acel.70890">https://onlinelibrary.wiley.com/doi/10.1111/acel.70890</a></li>
-  <li>ESA, Hera: <a href="https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion">https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion</a></li>
-  <li>ESA, crewed spacecraft: <a href="https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration">https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration</a></li>
-  <li>Aerospace Global News: <a href="https://aerospaceglobalnews.com/news/europe-esa-crewed-spacecraft-2036/">https://aerospaceglobalnews.com/news/europe-esa-crewed-spacecraft-2036/</a></li>
+  <li>
+    <p>Robotics and Automation News:</p>
+
+    <p><a href="https://roboticsandautomationnews.com/2026/12/16/yaak-smaller-ai-model-matched-nvidia-model-reproduction-driving-benchmark/108819/">https://roboticsandautomationnews.com/2026/12/16/yaak-smaller-ai-model-matched-nvidia-model-reproduction-driving-benchmark/108819/</a></p>
+  </li>
+  <li>
+    <p>Yaak:</p>
+
+    <p><a href="https://yaak.ai/blog/introducing-rmind-efficient-physical-ai">https://yaak.ai/blog/introducing-rmind-efficient-physical-ai</a></p>
+  </li>
+  <li>
+    <p>Yaak code:</p>
+
+    <p><a href="https://github.com/yaak-ai/rmind">https://github.com/yaak-ai/rmind</a></p>
+  </li>
+  <li>
+    <p>The Robot Report:</p>
+
+    <p><a href="https://www.therobotreport.com/agility-robotics-expects-183m-in-expenses-in-2026-with-negligible-revenue/">https://www.therobotreport.com/agility-robotics-expects-183m-in-expenses-in-2026-with-negligible-revenue/</a></p>
+  </li>
+  <li>
+    <p>AMD:</p>
+
+    <p><a href="https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/">https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/</a></p>
+  </li>
+  <li>
+    <p>Evertiq:</p>
+
+    <p><a href="https://evertiq.com/design/2026-12-08-amd-acquires-polish-robotics-simulation-company-robotecai">https://evertiq.com/design/2026-12-08-amd-acquires-polish-robotics-simulation-company-robotecai</a></p>
+  </li>
+  <li>
+    <p>Robotec.ai:</p>
+
+    <p><a href="https://robotec.ai/">https://robotec.ai/</a></p>
+  </li>
+  <li>
+    <p>Hackaday:</p>
+
+    <p><a href="https://hackaday.com/2026/12/17/a-bluetooth-bridge-for-google-stadia-controllers/">https://hackaday.com/2026/12/17/a-bluetooth-bridge-for-google-stadia-controllers/</a></p>
+  </li>
+  <li>
+    <p>Stadia bridge code:</p>
+
+    <p><a href="https://github.com/larsenglund/stadia-s3-bridge">https://github.com/larsenglund/stadia-s3-bridge</a></p>
+  </li>
+  <li>
+    <p>Adafruit:</p>
+
+    <p><a href="https://blog.adafruit.com/2026/12/16/turning-lignin-into-electronic-ink-for-wearable-health-sensors/">https://blog.adafruit.com/2026/12/16/turning-lignin-into-electronic-ink-for-wearable-health-sensors/</a></p>
+  </li>
+  <li>
+    <p>Purdue University:</p>
+
+    <p><a href="https://www.purdue.edu/newsroom/2026/Q4/purdue-formulation-turns-lignin-into-electronic-ink-for-wearable-health-sensors">https://www.purdue.edu/newsroom/2026/Q4/purdue-formulation-turns-lignin-into-electronic-ink-for-wearable-health-sensors</a></p>
+  </li>
+  <li>
+    <p>Aging Cell:</p>
+
+    <p><a href="https://onlinelibrary.wiley.com/doi/10.1111/acel.70890">https://onlinelibrary.wiley.com/doi/10.1111/acel.70890</a></p>
+  </li>
+  <li>
+    <p>ESA, Hera:</p>
+
+    <p><a href="https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion">https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion</a></p>
+  </li>
+  <li>
+    <p>ESA, crewed spacecraft:</p>
+
+    <p><a href="https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration">https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration</a></p>
+  </li>
+  <li>
+    <p>Aerospace Global News:</p>
+
+    <p><a href="https://aerospaceglobalnews.com/news/europe-esa-crewed-spacecraft-2036/">https://aerospaceglobalnews.com/news/europe-esa-crewed-spacecraft-2036/</a></p>
+  </li>
 </ul>
 
 </div>

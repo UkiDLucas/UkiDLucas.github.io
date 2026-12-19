@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily News, December 14, 2026 | AI Autonomous Robotics</title>
   <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261219080111">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219083446">
 </head>
 <body class="inner">
 <div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
@@ -23,7 +23,7 @@
   <h1>Daily News, December 14, 2026</h1>
   
   <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/suRpg0qAF_s" title="Daily News, December 14, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-  <p class="date"><a href="https://www.youtube.com/watch?v=suRpg0qAF_s&amp;list=PLaOMGNwNLqAg">Open video on YouTube and Subscribe</a></p>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=suRpg0qAF_s&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
   
   <div class="body">
 <p>Seven stories for people who build. Ai2’s open Molmo 3 answers a robot with points, outlines and distances instead of sentences, and drives a robot arm from a model of 4 billion parameters. RoboFACTS, from the IT University of Copenhagen, counts only the robot trials that pass their checks. XPeng prices its IRON humanoid above $45,000. An RP2040 microcontroller becomes a USB webcam. A cyberdeck in a toy case fixes phantom keypresses in firmware. NASA’s Roman Space Telescope shows its first images. And SCHOTTEL builds a flush, pressure-compensated thruster for underwater vehicles.</p>
@@ -39,21 +39,157 @@
   <li>15:31 Closing</li>
 </ul>
 
-<p>Sources:</p>
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Monday, December 14, 2026.</p>
+
+<p>The first story is about an open model that tells a robot where things are. This story matters to anyone who builds robots on small open models. The Allen Institute for AI, known as Ai2, released Molmo 3 on December 3. Molmo 3 is a vision-language model. A vision-language model reads images and text, and it answers in text. Molmo 3 comes in two sizes, 4 billion and 8 billion parameters. A parameter is one learned number inside the model.</p>
+
+<p>Most vision-language models describe a scene in words. A robot needs something else. A robot needs a location: the point to grasp, the outline of the object, and the distance to it. Molmo 3 answers with locations. Molmo 3 points at an object with special pointing tokens instead of writing coordinates as text. Molmo 3 outlines an object with a mask token, which marks every pixel that belongs to the object. Molmo 3 also accepts a depth map as input. A depth map is an image in which every pixel holds a distance.</p>
+
+<p>Ai2 trained Molmo 3 in two stages, on 22.32 million examples. The second stage added video and several images at once. Ai2 released the weights, 11 new training datasets, the training code, and support for the vLLM inference server.</p>
+
+<p>Ai2 reports its own evaluations. On a test of distances in a scene, the 8 billion model scored 76.0, against 58.3 for Gemini 4 Argon. On a test that matches the same point across several camera views in three dimensions, the 8 billion model scored 66.6, against 12.3 for GPT-6 Astra. Molmo 3 does not win everywhere. In segmentation, which means outlining objects, Meta’s SAM 3 scored 92.2 on one test, and Molmo 3 scored 84.0.</p>
+
+<p>Ai2 also used the 4 billion model as the backbone of a vision-language-action model. A vision-language-action model takes camera images and an instruction, and it outputs arm motions. On the hard setting of the RoboTwin 2.0 simulation benchmark, the Molmo 3 backbone completed 28.7 percent of tasks. A backbone built on Qwen 3.5 with 4 billion parameters completed 16.3 percent.</p>
+
+<p>The engineer’s lesson is about the output of a model. A robot acts on a point, an outline and a distance, not on a sentence. A model that outputs those directly removes a fragile step of parsing text into coordinates. And because Ai2 released the training data, a builder can retrain the model on the objects of a specific workshop.</p>
+
+<hr />
+
+<p>The second story is about how robot experiments go wrong without anyone noticing. A PhD student at the IT University of Copenhagen released RoboFACTS, an open-source framework under the Apache 2.0 license. In the student’s lab, a Boston Dynamics Spot robot and Crazyflie drones run experiments together. Three computers and one operator run each experiment. The lab recorded 174 trials from March to July 2026 without a framework.</p>
+
+<p>The same failure kept returning. A trial counted as a result although the trial did not run as planned. The launch command exited without errors, but a drone motor never started. In other trials the recording was incomplete.</p>
+
+<p>RoboFACTS changes how an experiment is described. The experimenter declares the experiment once, in a few configuration files. The files name the factors, which are the conditions that vary, and the levels of each factor. The files name the fields every trial must record. The files list the checks that run before each trial. The files also say how to verify one trial after it ends.</p>
+
+<p>From that declaration, RoboFACTS does four things. RoboFACTS plans the trials that are still missing. Before each trial, RoboFACTS runs a gate. The gate is a set of machine checks and operator confirmations. After each trial, RoboFACTS runs verify steps on the recording. Then RoboFACTS counts only the trials that pass, in a coverage index.</p>
+
+<p>The framework has a plain Python package and a backend for ROS 2, the Robot Operating System. The ROS 2 backend carries 13 gate checks. The checks test topic rates, running nodes, parameter values and the motion capture stream. Adapters connect RoboFACTS to the Crazyflie, to Spot and to the PX4 flight controller. The paper is accepted at the ACM Symposium on Applied Computing in 2027. The paper’s abstract reports that the completeness of the lab’s recordings rose from 6.3 percent to 86.2 percent.</p>
+
+<p>The engineer’s lesson is that a program which exits without errors has not proved a valid trial. A valid trial needs its preconditions checked before it starts and its data checked after it ends. A trial that fails either check is not a result, and it should never enter the statistics.</p>
+
+<hr />
+
+<p>The third story is about the price of a humanoid robot. The Chinese carmaker XPeng gave a price for its humanoid robot, IRON. XPeng’s chief executive, He Xiaopeng, said IRON will sell for more than 300,000 yuan. That is about $45,000. The trade publication Digitimes reported the price on December 4.</p>
+
+<p>The date of mass production is not settled in the reports. Digitimes reported a start by the end of 2026. Another report gave January 2027. The technical figures below come from the company and are not independently verified. IRON runs on three of XPeng’s own Turing AI chips. XPeng states their combined effective computing power as 2,250 trillion operations per second. Each hand of IRON has 21 degrees of freedom. A degree of freedom is one independent joint motion. The hands carry more than 1,500 points of touch sensing.</p>
+
+<p>The first job for IRON is inside XPeng’s own business. From the first quarter of 2027, IRON is to train as a store assistant in XPeng’s retail stores.</p>
+
+<p>The engineer’s lesson is about where a new robot works first. A maker that owns the workplace controls the floor, the tasks and the data. So the first deployment of a humanoid is often inside the maker’s own factories or stores. Those first jobs teach the robot before any customer pays for it.</p>
+
+<hr />
+
+<p>The fourth story is about a microcontroller that pretends to be a webcam. Jerome Mutterer published JellyCam, an open project that turns an RP2040 microcontroller into a virtual webcam. The RP2040 is the chip of the Raspberry Pi Pico. Hackaday reported the project on December 14.</p>
+
+<p>JellyCam has no image sensor. The RP2040 generates an animation and sends it over USB as a video stream. The default animation shows a jellyfish floating, which gives the project its name. A second mode shows scrolling text. The user changes the text by opening the RP2040 as a USB storage drive and editing a plain text file. The video stream is 176 by 144 pixels at 10 frames per second.</p>
+
+<p>The computer accepts JellyCam as a webcam because JellyCam follows the USB Video Class. The USB Video Class is the standard that every common operating system supports without a special driver. The same RP2040 also appears as a storage drive, so a single USB cable carries two devices.</p>
+
+<p>The engineer’s lesson is that a USB device class is a contract. A small microcontroller that follows the contract can stand in for a camera, a keyboard or a drive. The host computer needs no new driver. That makes a standard USB class the cheapest interface a maker can design for.</p>
+
+<hr />
+
+<p>The fifth story is about a portable computer built inside a toy. Hackster News reported a cyberdeck by the maker Chaos Theory. A cyberdeck is a portable computer that a maker builds in a custom case. The case of this one is a heart-shaped Polly Pocket playset, which opens like a laptop.</p>
+
+<p>The keyboard is a custom heart-shaped circuit board with 30 low-profile mechanical key switches. A Pimoroni trackball breakout board sits in the middle of the keyboard and serves as the mouse. A Raspberry Pi Pico 2 W reads the keys. The Pico 2 W runs CircuitPython and the KMK keyboard firmware. The upper half of the case holds a five-inch HDMI display and a Raspberry Pi 4 Model B.</p>
+
+<p>The build had one fault worth studying. During testing, keys registered presses that nobody made. These are called phantom keypresses. A keyboard of this kind is wired as a matrix of rows and columns, with a diode at every switch. The diode lets current flow in only one direction. The firmware must know that direction. Chaos Theory swapped the row and column assignments in the firmware and changed the diode orientation setting. The phantom keypresses stopped, and the circuit board needed no change.</p>
+
+<p>The engineer’s lesson is that a key matrix depends on the firmware and the board agreeing on diode direction. When they disagree, current flows through unintended paths and the firmware reads presses that never happened. When the board is already made, the fix often belongs in the firmware.</p>
+
+<hr />
+
+<p>The sixth story is about a new telescope and its first pictures. NASA released the first seven images from the Nancy Grace Roman Space Telescope on December 7. NASA presented them at the meeting of the American Geophysical Union in San Francisco. Roman launched on August 30, 2026, on a SpaceX Falcon Heavy rocket. Roman orbits a point about one million miles from Earth, on the side away from the Sun.</p>
+
+<p>Roman’s main camera is the Wide Field Instrument. The Wide Field Instrument is an infrared camera of 300 megapixels, built from 18 detectors. One image covers a patch of sky larger than the full Moon appears. NASA states that an infrared image from the Hubble Space Telescope covers an area about 200 times smaller.</p>
+
+<p>The first images show what that field of view means. One image of the center of the Milky Way holds roughly 300 million stars. The image of the core of the Large Magellanic Cloud took about 28 hours to collect, and its raw data is 2.5 terabytes. A terabyte is a thousand gigabytes.</p>
+
+<p>The seventh image tests a second instrument, the coronagraph. A coronagraph blocks the light of a star so that faint objects beside the star become visible. Roman’s coronagraph uses two flexible mirrors with thousands of actuators to correct the shape of the light. Its goal is to see planets about one billion times fainter than their star. The test target was Beta Carinae, a bright star 113 light-years away. Science operations are expected to begin at the start of 2027.</p>
+
+<p>The engineer’s lesson is about data, not optics. A camera that covers a hundred times more sky in one exposure produces data at a matching rate. One image of the Large Magellanic Cloud filled 2.5 terabytes. So the survey depends as much on the data system on the ground as on the mirror in space.</p>
+
+<hr />
+
+<p>The seventh story is about a thruster for underwater vehicles. The German company SCHOTTEL introduced the SCHOTTEL PumpJet Submersible, called the SPJ-S. The SPJ-S is an auxiliary thruster for crewed and uncrewed underwater vehicles. Naval News reported it on December 14.</p>
+
+<p>A pump jet draws water in and pushes it out as a jet. In the SPJ-S, an electric motor drives the impeller directly, with no gearbox. That makes the thruster quieter, which matters on sensitive missions. The thrust can be directed through a full 360 degrees.</p>
+
+<p>At depth, water pressure pushes against the seals of a thruster. The SPJ-S has a pressure compensation system. The system equalizes the pressure on both sides of the seals, so the seals hold at great depth.</p>
+
+<p>The SPJ-S is mounted flush with the hull. Nothing extends from the hull, so the thruster adds no drag and is ready at once, with no time spent deploying it. The vehicle can even rest on the seabed. The thruster can also bring the vehicle home if the main propulsion fails. SCHOTTEL offers three sizes, from about 50 to 990 kilowatts. The range runs from extra large uncrewed underwater vehicles to submarines.</p>
+
+<p>The engineer’s lesson is about sealing at depth. A seal that must hold the full pressure difference of the ocean grows heavy and wears fast. Equalizing the pressure removes that difference, so a light seal is enough. The same principle keeps many deep-sea sensors and housings small.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
 
 <ul>
-  <li>Ai2, Molmo 3: <a href="https://allenai.org/blog/molmo3">https://allenai.org/blog/molmo3</a></li>
-  <li>Ai2 on Hugging Face: <a href="https://huggingface.co/allenai">https://huggingface.co/allenai</a></li>
-  <li>ROS Discourse, RoboFACTS: <a href="https://discourse.openrobotics.org/t/robofacts-declare-robot-experiments-once-and-count-only-the-trials-that-pass-their-checks-ros-2-or-plain-python/60936">https://discourse.openrobotics.org/t/robofacts-declare-robot-experiments-once-and-count-only-the-trials-that-pass-their-checks-ros-2-or-plain-python/60936</a></li>
-  <li>RoboFACTS code: <a href="https://github.com/Lorite/robofacts">https://github.com/Lorite/robofacts</a></li>
-  <li>RoboFACTS paper, arXiv: <a href="https://arxiv.org/abs/2611.35798">https://arxiv.org/abs/2611.35798</a></li>
-  <li>Digitimes, humanoid robots: <a href="https://www.digitimes.com/topic/physical_ai/humanoid/">https://www.digitimes.com/topic/physical_ai/humanoid/</a></li>
-  <li>The CODEW, Autonomous and Robotics Watch: <a href="https://www.thecodew.com/2026/12/autonomous-robotics-watch-december-8.html">https://www.thecodew.com/2026/12/autonomous-robotics-watch-december-8.html</a></li>
-  <li>Hackaday, RP2040 Fills in For Webcam: <a href="https://hackaday.com/2026/12/14/rp2040-fills-in-for-webcam/">https://hackaday.com/2026/12/14/rp2040-fills-in-for-webcam/</a></li>
-  <li>Hackster News, A Cyberdeck with a Lot of Heart: <a href="https://www.hackster.io/news/a-cyberdeck-with-a-lot-of-heart-c202be3bffab">https://www.hackster.io/news/a-cyberdeck-with-a-lot-of-heart-c202be3bffab</a></li>
-  <li>NASA, Roman first images: <a href="https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/">https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/</a></li>
-  <li>The Planetary Society, Roman first images: <a href="https://www.planetary.org/articles/the-first-images-from-the-roman-space-telescope">https://www.planetary.org/articles/the-first-images-from-the-roman-space-telescope</a></li>
-  <li>Naval News, SCHOTTEL SPJ-S: <a href="https://www.navalnews.com/naval-news/2026/12/schottel-spj-s-submersible-auxiliary-thruster/">https://www.navalnews.com/naval-news/2026/12/schottel-spj-s-submersible-auxiliary-thruster/</a></li>
+  <li>
+    <p>Ai2, Molmo 3:</p>
+
+    <p><a href="https://allenai.org/blog/molmo3">https://allenai.org/blog/molmo3</a></p>
+  </li>
+  <li>
+    <p>Ai2 on Hugging Face:</p>
+
+    <p><a href="https://huggingface.co/allenai">https://huggingface.co/allenai</a></p>
+  </li>
+  <li>
+    <p>ROS Discourse, RoboFACTS:</p>
+
+    <p><a href="https://discourse.openrobotics.org/t/robofacts-declare-robot-experiments-once-and-count-only-the-trials-that-pass-their-checks-ros-2-or-plain-python/60936">https://discourse.openrobotics.org/t/robofacts-declare-robot-experiments-once-and-count-only-the-trials-that-pass-their-checks-ros-2-or-plain-python/60936</a></p>
+  </li>
+  <li>
+    <p>RoboFACTS code:</p>
+
+    <p><a href="https://github.com/Lorite/robofacts">https://github.com/Lorite/robofacts</a></p>
+  </li>
+  <li>
+    <p>RoboFACTS paper, arXiv:</p>
+
+    <p><a href="https://arxiv.org/abs/2611.35798">https://arxiv.org/abs/2611.35798</a></p>
+  </li>
+  <li>
+    <p>Digitimes, humanoid robots:</p>
+
+    <p><a href="https://www.digitimes.com/topic/physical_ai/humanoid/">https://www.digitimes.com/topic/physical_ai/humanoid/</a></p>
+  </li>
+  <li>
+    <p>The CODEW, Autonomous and Robotics Watch:</p>
+
+    <p><a href="https://www.thecodew.com/2026/12/autonomous-robotics-watch-december-8.html">https://www.thecodew.com/2026/12/autonomous-robotics-watch-december-8.html</a></p>
+  </li>
+  <li>
+    <p>Hackaday, RP2040 Fills in For Webcam:</p>
+
+    <p><a href="https://hackaday.com/2026/12/14/rp2040-fills-in-for-webcam/">https://hackaday.com/2026/12/14/rp2040-fills-in-for-webcam/</a></p>
+  </li>
+  <li>
+    <p>Hackster News, A Cyberdeck with a Lot of Heart:</p>
+
+    <p><a href="https://www.hackster.io/news/a-cyberdeck-with-a-lot-of-heart-c202be3bffab">https://www.hackster.io/news/a-cyberdeck-with-a-lot-of-heart-c202be3bffab</a></p>
+  </li>
+  <li>
+    <p>NASA, Roman first images:</p>
+
+    <p><a href="https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/">https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/</a></p>
+  </li>
+  <li>
+    <p>The Planetary Society, Roman first images:</p>
+
+    <p><a href="https://www.planetary.org/articles/the-first-images-from-the-roman-space-telescope">https://www.planetary.org/articles/the-first-images-from-the-roman-space-telescope</a></p>
+  </li>
+  <li>
+    <p>Naval News, SCHOTTEL SPJ-S:</p>
+
+    <p><a href="https://www.navalnews.com/naval-news/2026/12/schottel-spj-s-submersible-auxiliary-thruster/">https://www.navalnews.com/naval-news/2026/12/schottel-spj-s-submersible-auxiliary-thruster/</a></p>
+  </li>
 </ul>
 
 </div>
