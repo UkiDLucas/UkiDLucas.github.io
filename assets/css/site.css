@@ -24,6 +24,19 @@ a { color: inherit; }
 .hero .tagline { position: absolute; top: .9rem; left: 1.4rem; margin: 0; font-size: .95rem; text-shadow: var(--glow); z-index: 1; }
 .hero .sections { position: absolute; top: .9rem; right: 1.4rem; font-size: .95rem; line-height: 1.7; text-shadow: var(--glow); z-index: 1; }
 .hero .scroll { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 1; }
+/* Easter eggs: the two noses. The spots follow the painting however "cover" crops it. */
+.hero { container-type: size; --px: .5; }
+.nose { --iw: max(100cqw, 177.7778cqh); position: absolute; z-index: 1; padding: 0; border: 0; background: transparent; border-radius: 50%; cursor: help;
+  width: max(28px, calc(var(--iw) * .026)); aspect-ratio: 1; transform: translate(-50%, -50%);
+  left: calc((100cqw - var(--iw)) * var(--px) + var(--iw) * var(--x));
+  top: calc((100cqh - var(--iw) * .5625) * .5 + var(--iw) * .5625 * var(--y)); }
+.nose-white { --x: .574; --y: .709; }
+.nose-black { --x: .699; --y: .594; }
+.nose span { position: absolute; bottom: calc(100% + .5rem); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(17rem, 70vw); padding: .5rem .8rem; border-radius: .7rem; background: var(--paper); border: 1px solid var(--sand-line); box-shadow: 0 4px 14px rgba(75, 74, 60, .15); font: italic 1.05rem/1.45 var(--serif); color: var(--ink); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; pointer-events: none; }
+.nose-black span { transform: translateX(-75%); }
+.nose:hover span, .nose:focus span { opacity: 1; visibility: visible; }
+.nose:focus:not(:focus-visible) { outline: none; }
+
 .vision { max-width: 31em; margin: 0 auto; padding: 1rem 1.5rem 4rem; font-size: clamp(1.5rem, 1.4vw + .5rem, 2rem); line-height: 1.65; }
 h1, h2 { font-weight: 400; font-style: italic; color: var(--ink-soft); line-height: 1.3; }
 .vision h2 { font-size: 1.4em; margin: 2em 0 .6em; }
@@ -56,7 +69,7 @@ footer a { text-decoration: none; }
   body { font-size: 17px; }
   .vision { font-size: 1.3rem; }
   .vision h2 { font-size: 1.35em; }
-  .hero { background-position: 61% center; }
+  .hero { background-position: 61% center; --px: .61; }
   .hero .tagline { left: 0; right: 0; text-align: center; font-size: .8rem; top: .7rem; }
   .hero .sections { left: 0; right: 0; justify-content: center; top: 2.1rem; font-size: .85rem; }
   .sheet, .article { margin-top: clamp(2rem, calc(64vh - 9rem), 48vh); padding: clamp(8rem, 30vh, 11rem) 1.4rem 0; }
