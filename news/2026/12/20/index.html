@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily News, December 20, 2026 | AI Autonomous Robotics</title>
+  <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261220143425">
+</head>
+<body class="inner">
+<div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
+<header class="bar">
+  <a class="home quiet" href="/">AI, Automation and Robotics for your permaculture orchards</a>
+  <nav class="sections" aria-label="Sections">
+  <a href="/permaculture/">Permaculture</a><span aria-hidden="true">|</span>
+  <a href="/news/">Daily News</a><span aria-hidden="true">|</span>
+  <a href="/technology/">Technology</a>
+</nav>
+
+</header>
+<main class="sheet article">
+  <p class="date">December 20, 2026</p>
+  <h1>Daily News, December 20, 2026</h1>
+  
+  <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/ASTZUuPBCcE" title="Daily News, December 20, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=ASTZUuPBCcE&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
+  
+  <div class="body">
+<p>Burro raises $30 million for farm robots that follow pickers. A Unitree G1 humanoid traps a ball and mounts a skateboard with no camera, feeling objects through its joints alone. A helicopter of about one gram stays upright with a flybar. NASA tests the rotors of three Mars helicopters that will be released during atmospheric entry. A maker builds a holiday ring accelerator from four coils and an ESP32. And an open ROS 2 package coordinates a fleet of robots on a shared factory floor.</p>
+
+<ul>
+  <li>0:00 Burro farm robots raise $30 million</li>
+  <li>1:57 A humanoid that feels through its joints</li>
+  <li>5:05 Coin-Copter, a one-gram helicopter</li>
+  <li>6:42 SkyFall: helicopters dropped into Mars</li>
+  <li>8:44 The Large Holiday Collider</li>
+  <li>11:16 Open fleet control in ROS 2</li>
+  <li>13:27 Closing</li>
+</ul>
+
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Sunday, December 20, 2026.</p>
+
+<p>The first story is about farm robots that follow people through the fields. This story matters because agriculture lacks workers, and a robot that carries the harvest lets each picker spend more time picking. Burro, a robot maker in Philadelphia, announced a $30 million Series C funding round on December 8. The round was co-led by Capri Ventures and Catalyst Investors.</p>
+
+<p>Burro builds small autonomous carts that work outdoors. A Burro cart follows a worker, or drives on its own along a route it has learned, and carries trays of fruit, plants or tools. The smaller cart fits through a standard door and carries a load about the size of a wheelbarrow. Customers include Driscoll’s, a berry grower, and Bell Nursery, a plant grower. Burro reports more than 800 robots in 17 countries.</p>
+
+<p>The robots send their driving data back to the company. Burro uses that data to train its own foundation model for outdoor driving, called Large Ground Model-140. Part of the new money funds further training of that model. Burro also plans its first mass production factory, in Aston, Pennsylvania, with operations starting in January 2027.</p>
+
+<p>The engineer’s lesson is that a fleet in the field is also a data collector. Every hour of driving on rough ground, among plants and people, becomes training data that no simulation provides. A robot that pays for itself as a cart also pays for the model that makes the next robot better.</p>
+
+<hr />
+
+<p>The second story is about a humanoid robot that handles objects without cameras or touch sensors. This story matters because it shows that the motors and joint sensors already in a low-cost humanoid can work as a sense of touch. The paper, called Blind Dexterity, won the Best Oral Presentation Award at the IEEE-RAS Humanoids 2026 conference, held in Santa Clara from December 6 to 9. The authors are Aditya Bhatt, Oleg Kaidanov, Puze Liu and Jan Peters, from the Technical University of Darmstadt, the German Research Center for Artificial Intelligence and Tongji University.</p>
+
+<p>The robot is a Unitree G1 humanoid. It used only proprioception, which is the robot’s sense of its own body. Proprioception here means the joint encoders, which measure the angle of each joint, and in most tasks the inertial measurement unit, which measures tilt and rotation. The robot had no camera, no force sensor and no tactile skin.</p>
+
+<p>With this minimal sensing, the robot learned four tasks. The robot trapped a rolling soccer ball with one foot. The robot found a suitcase and lifted it by its handle. The robot stepped onto a skateboard placed at a random spot. And the robot walked while being pushed, with the inertial measurement unit switched off.</p>
+
+<p>The policies were trained with reinforcement learning in simulation, in 4,096 parallel environments. Each policy sees the last 5 steps of joint readings, which is 0.1 s of history at 50 Hz. The policy outputs target joint angles, and a compliant position controller in each joint follows them. In simulation, ball trapping succeeded in 92.9 percent of trials, and skateboard mounting in about 89 percent. On the real robot, the authors show the skills working but publish no success rates.</p>
+
+<p>The key idea is that a compliant joint gives way a little when the body touches something. The pattern of that small deviation, across many joints and over a short time, carries information about the object. The authors trained a separate estimator on the same joint history. After a few contacts, that estimator located the soccer ball within about 2 cm. The robot touches on purpose, in order to learn where things are.</p>
+
+<p>The engineer’s lesson is that a sensor you already have can measure more than its datasheet says. A joint encoder behind a compliant actuator is also a contact sensor. Before adding hardware, ask what the existing signals reveal when the system moves on purpose.</p>
+
+<hr />
+
+<p>The third story is about a helicopter that weighs about as much as a paper clip. This story is included because small flying robots have so far needed active electronics just to stay upright. Researchers at the University of Washington published the Coin-Copter in the journal Science Advances this month.</p>
+
+<p>The team built versions from 0.69 g to 1.6 g. The version of about 1 g lifts 4.2 times its own weight. That margin is enough to carry a battery and flight electronics, which is the first step toward autonomy.</p>
+
+<p>The Coin-Copter stays upright without a control loop. A small flybar, a bar with weights cut by laser, sits above the main rotor and spins with it. The flybar acts like a gyroscope. When the body tilts, the flybar resists the tilt and changes the angle of the rotor blades, which pushes the body back to level. A small tail rotor controls the heading. In tests, the helicopter flew on a tether. The Coin-Copter cannot yet hold its altitude or fly to a chosen point.</p>
+
+<p>The engineer’s lesson is that stability can come from mechanics instead of software. At very small sizes, every milligram of sensor and processor costs lift. A passive mechanism that keeps the vehicle level frees that mass for the battery and the payload.</p>
+
+<hr />
+
+<p>The fourth story is about Mars, and about helicopters that will fly before they land. This story matters because the mission would deliver three aircraft without a landing platform. NASA announced on December 16 that the SkyFall mission completed its first series of rotor tests.</p>
+
+<p>SkyFall is developed by NASA’s Jet Propulsion Laboratory and AeroVironment of Arlington, Virginia. SkyFall carries three helicopters of the same class as Ingenuity, the helicopter that flew 72 times on Mars between 2021 and 2024. Ingenuity rode to the surface under the Perseverance rover. SkyFall instead releases its three helicopters during entry into the Martian atmosphere. Each helicopter then spins up its rotors in the air and flies itself down to the surface. On Mars, the helicopters will scout for ice under the surface, map the terrain and measure the weather.</p>
+
+<p>The tests ran in October and November in the Transonic Dynamics Tunnel at NASA’s Langley Research Center in Hampton, Virginia. The tunnel can lower its air pressure to approach the thin Martian atmosphere, where the surface pressure is under 1 percent of Earth’s. The team measured rotor thrust and control authority during fast descent, in hover and in forward flight. NASA has not published the measured values. A second series of tests at Langley is planned for 2027.</p>
+
+<p>The engineer’s lesson is about the edge of the operating range. A rotor tuned for hover may lose control in a fast descent, where the air flows up through the blades. When a mission adds a new phase, test the hardware in that phase before trusting a model of it.</p>
+
+<hr />
+
+<p>The fifth story is for makers, and it is a particle accelerator for the holidays. This story is included because one small project teaches coil design, power switching and timing with sensors. A maker known as Zajca published the Large Holiday Collider on GitHub, and Hackaday described it yesterday.</p>
+
+<p>A 12.7 mm steel ball bearing rolls around a circular 3D-printed track. Four electromagnet coils sit on the track, and each coil pulls the ball forward as it approaches. The track is shaped like an Advent wreath, with LED candles.</p>
+
+<p>Each coil has about 260 turns of 0.5 mm enameled copper wire, with a resistance of about 1.5 Ω and an inductance of about 0.8 mH. All four coils together take about 115 m of magnet wire. A 100 W industrial power supply feeds 12 V to two 4,700 µF capacitors. Each coil is switched by its own IRLZ44N MOSFET, driven by a TC4427 gate driver, and each pulse carries about 8 A. A transient voltage suppressor clamps the voltage spike when a coil switches off.</p>
+
+<p>The timing comes from four optical gates, one every 90 degrees around the ring. Each gate is an infrared LED facing a phototransistor. When the ball breaks the beam, an ESP32-H2 microcontroller starts a hardware timer that runs at 1 MHz. The coil switches off about 1.8 mm before the ball reaches the coil center. If the coil stays on longer, it pulls the ball backward and slows it down. The ESP32-H2 also reports the ball’s speed over Zigbee to a home automation system.</p>
+
+<p>The engineer’s lesson is that an electromagnet must switch off at the right moment, not only switch on. A coil gun, a stepper motor and a brushless motor controller all depend on the same rule. The position sensor decides when the current stops.</p>
+
+<hr />
+
+<p>The sixth story is about coordinating many robots that share one factory floor. This story is included because the code and the papers are open, and anyone can run the whole system in simulation. Antonello Venturino published gridbased_dmpc, a ROS 2 package, on December 18, ported from ROS 1 to ROS 2 Jazzy and the Gazebo Harmonic simulator. The license is BSD 3-Clause.</p>
+
+<p>The package controls a fleet of TurtleBot3 robots that carry out logistics tasks. The aisles are shared with fixed obstacles, moving obstacles and people. The system has four parts. A global planner turns the occupancy map into a grid graph and removes the cells near obstacles that each robot’s lidar detects. The global planner then gives every robot a shortest path, one robot after another, and reserves each grid cell for the time interval when one robot occupies it. So two robots never plan to stand in the same cell at the same time.</p>
+
+<p>On each robot, a local planner picks the next grid cell on the path. A model predictive controller then drives the robot to that cell, within its speed limits. To keep that controller fast, the sets of reachable states are computed offline, before the robots move. A small scheduler sends each robot its sequence of goals. The method is described in a 2025 paper in the IEEE Transactions on Automation Science and Engineering, and the authors also show experiments with real robots.</p>
+
+<p>The engineer’s lesson is to separate the conflict from the motion. Reserving space and time on a shared map solves the conflict between robots. A fast local controller on each robot then only has to solve its own motion. Each part stays simple enough to test on its own.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+  <li>
+    <p>SiliconANGLE:</p>
+
+    <p><a href="https://siliconangle.com/2026/12/08/agricultural-and-industrial-robotics-firm-burro-bags-30m-in-funding/">https://siliconangle.com/2026/12/08/agricultural-and-industrial-robotics-firm-burro-bags-30m-in-funding/</a></p>
+  </li>
+  <li>
+    <p>Technical.ly:</p>
+
+    <p><a href="https://technical.ly/entrepreneurship/burro-raises-30m-series-c-aston-pennsylvania-manufacturing-plant/">https://technical.ly/entrepreneurship/burro-raises-30m-series-c-aston-pennsylvania-manufacturing-plant/</a></p>
+  </li>
+  <li>
+    <p>The Robot Report:</p>
+
+    <p><a href="https://www.therobotreport.com/burro-mobile-robots-finding-new-fields-of-work/">https://www.therobotreport.com/burro-mobile-robots-finding-new-fields-of-work/</a></p>
+  </li>
+  <li>
+    <p>Robohub:</p>
+
+    <p><a href="https://robohub.org/congratulations-to-the-ieee-ras-humanoids-2026-award-winners/">https://robohub.org/congratulations-to-the-ieee-ras-humanoids-2026-award-winners/</a></p>
+  </li>
+  <li>
+    <p>arXiv, Blind Dexterity:</p>
+
+    <p><a href="https://arxiv.org/abs/2608.29487">https://arxiv.org/abs/2608.29487</a></p>
+  </li>
+  <li>
+    <p>GeekWire:</p>
+
+    <p><a href="https://www.geekwire.com/2026/uw-researchers-build-a-tiny-helicopter-as-light-as-a-paper-clip-that-can-lift-4-times-its-weight/">https://www.geekwire.com/2026/uw-researchers-build-a-tiny-helicopter-as-light-as-a-paper-clip-that-can-lift-4-times-its-weight/</a></p>
+  </li>
+  <li>
+    <p>Science Advances:</p>
+
+    <p><a href="https://www.science.org/doi/10.1126/sciadv.aed1031">https://www.science.org/doi/10.1126/sciadv.aed1031</a></p>
+  </li>
+  <li>
+    <p>NASA:</p>
+
+    <p><a href="https://science.nasa.gov/blogs/mars/2026/12/16/nasas-skyfall-mission-completes-initial-wind-tunnel-rotor-testing/">https://science.nasa.gov/blogs/mars/2026/12/16/nasas-skyfall-mission-completes-initial-wind-tunnel-rotor-testing/</a></p>
+  </li>
+  <li>
+    <p>Hackaday:</p>
+
+    <p><a href="https://hackaday.com/2026/12/19/a-festive-ring-accelerator-for-the-holidays/">https://hackaday.com/2026/12/19/a-festive-ring-accelerator-for-the-holidays/</a></p>
+  </li>
+  <li>
+    <p>Large Holiday Collider on GitHub:</p>
+
+    <p><a href="https://github.com/zajca/large-holiday-collider">https://github.com/zajca/large-holiday-collider</a></p>
+  </li>
+  <li>
+    <p>ROS Discourse:</p>
+
+    <p><a href="https://discourse.openrobotics.org/t/gridbased-dmpc-grid-based-distributed-mpc-for-fleets-of-mobile-robots-ros-2-jazzy-gazebo-harmonic/61222">https://discourse.openrobotics.org/t/gridbased-dmpc-grid-based-distributed-mpc-for-fleets-of-mobile-robots-ros-2-jazzy-gazebo-harmonic/61222</a></p>
+  </li>
+  <li>
+    <p>gridbased_dmpc on GitHub:</p>
+
+    <p><a href="https://github.com/antonelloventurino/gridbased_dmpc">https://github.com/antonelloventurino/gridbased_dmpc</a></p>
+  </li>
+  <li>
+    <p>IEEE Transactions on Automation Science and Engineering:</p>
+
+    <p><a href="https://doi.org/10.1109/TASE.2025.3609637">https://doi.org/10.1109/TASE.2025.3609637</a></p>
+  </li>
+</ul>
+
+</div>
+  <footer class="quiet">© 2026 Uki D. Lucas<span aria-hidden="true">|</span><a href="/contact/">Contact us and Subscribe</a></footer>
+
+</main>
+<script src="/assets/js/fog.js" defer></script>
+
+</body>
+</html>
