@@ -16,15 +16,21 @@
   }
 </script>
 
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=d3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=d3">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=d3">
   <title>AI Autonomous Robotics</title>
   <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261220164228">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261220175314">
 </head>
 <body class="home">
 <header class="hero">
+  <div aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <div id="field" style="position:absolute">
+      <canvas id="moss" width="384" height="256" style="position:absolute;width:2.35%;filter:blur(.04vw)"></canvas>
+    </div>
+  </div>
+  <script defer src="/assets/js/orchard-rover.js"></script>
   <p class="tagline quiet">AI, Automation and Robotics for your permaculture orchards</p>
   <nav class="sections" aria-label="Sections">
   <a href="/permaculture/">Permaculture</a><span aria-hidden="true">|</span>
