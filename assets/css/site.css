@@ -89,3 +89,8 @@ footer a { text-decoration: none; }
 
 /* Pictures inside a post never overflow the page (Permaculture diagrams, December 20, 2026). */
 .body img { max-width: 100%; height: auto; display: block; margin: 1.5rem auto; border-radius: 4px; }
+
+/* A Permaculture card may carry the post's opening paragraph and its list (December 20, 2026). */
+.card .excerpt p { margin: 0 0 .5em; }
+.card .excerpt ul { margin: .3em 0 0; padding-left: 1.2em; }
+.card .excerpt li { margin-bottom: .2em; }

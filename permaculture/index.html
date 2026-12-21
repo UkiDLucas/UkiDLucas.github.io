@@ -3,12 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  if (/(^|\.)aiautonomousrobotics\.com$/.test(location.hostname)) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6HL3PP8XT1';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6HL3PP8XT1');
+  }
+</script>
+
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <title>Permaculture | AI Autonomous Robotics</title>
   <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261220162838">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261220164228">
 </head>
 <body class="inner">
 <div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
@@ -34,14 +47,24 @@
       <a class="video" href="/permaculture/mesh-of-soil-sensors/"><img src="/assets/permaculture/soil-sensor-breadboard.webp" alt="" loading="lazy"></a>
       
       <h2><a href="/permaculture/mesh-of-soil-sensors/">Mesh of soil sensors</a></h2>
-      <p class="excerpt">I want to measure how long the soil stays moist at root depth and use that information to adjust the timing and duration of drip irrigation.</p>
+      <div class="excerpt"><p>In this project, I design a wireless network of soil sensors distributed throughout an orchard or greenhouse to control drip irrigation. Here are the key objectives:</p>
+
+<ul>
+  <li>A wireless mesh network without Ethernet.</li>
+  <li>Synchronized sleep and wake cycles to save battery power.</li>
+  <li>Capacitive sensors for measuring soil moisture.</li>
+  <li>Waterproof probes for measuring soil temperature.</li>
+  <li>Machine learning to predict irrigation needs from soil readings and weather forecasts.</li>
+</ul>
+
+</div>
     </article>
     
     <article class="card">
       <a class="video" href="/permaculture/welcome-my-vision/"><img src="/assets/permaculture/welcome-sheep.webp" alt="" loading="lazy"></a>
       
       <h2><a href="/permaculture/welcome-my-vision/">Welcome, my vision.</a></h2>
-      <p class="excerpt">As I am writing this, at the dawn of the age of AI, many people are growing concerned about their future employment.</p>
+      <div class="excerpt">As I am writing this, at the dawn of the age of AI, many people are growing concerned about their future employment.</div>
     </article>
     
   </section>
