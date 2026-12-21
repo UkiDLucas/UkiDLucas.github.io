@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <title>Mesh of soil sensors | AI Autonomous Robotics</title>
+  <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261220162838">
+</head>
+<body class="inner">
+<div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
+<header class="bar">
+  <a class="home quiet" href="/">AI, Automation and Robotics for your permaculture orchards</a>
+  <nav class="sections" aria-label="Sections">
+  <a href="/permaculture/">Permaculture</a><span aria-hidden="true">|</span>
+  <a href="/news/">Daily News</a><span aria-hidden="true">|</span>
+  <a href="/technology/">Technology</a>
+</nav>
+
+</header>
+<main class="sheet article">
+  
+  <h1>Mesh of soil sensors</h1>
+  
+  <div class="body"><p>In this project, I design a wireless network of soil sensors distributed throughout an orchard or greenhouse to control drip irrigation. Here are the key objectives:</p>
+
+<ul>
+  <li>A wireless mesh network without Ethernet.</li>
+  <li>Synchronized sleep and wake cycles to save battery power.</li>
+  <li>Capacitive sensors for measuring soil moisture.</li>
+  <li>Waterproof probes for measuring soil temperature.</li>
+  <li>Machine learning to predict irrigation needs from soil readings and weather forecasts.</li>
+</ul>
+
+<h2 id="mesh-network">Mesh network</h2>
+
+<p>The first thing I want to prove on the bench is that a reading can reach my Mac Studio through a relay and a receipt can make the return trip.</p>
+
+<p>The test takes three boards. One broadcasts numbered readings over ESP-NOW. The second relays them. The third connects to my Mac and ignores anything it hears directly from the first board.</p>
+
+<p>The Mac sends a receipt only after it saves a reading. Until that receipt arrives, the board that took the reading keeps a copy.</p>
+
+<p>When I switch off the relay, readings should stop arriving at the Mac. When I switch it back on, the missing readings should come through. The board number and sequence number will let me check for gaps and duplicates.</p>
+
+<h2 id="moisture-sensor-measurements">Moisture sensor measurements</h2>
+
+<p>At home, I’ll test the sensors on several species of plants growing in pots of different sizes. Before I put a sensor in each pot, I want to see how closely all ten agree in the same soil, first dry and then wet.</p>
+
+<p>For each species, I’ll research the preferred moisture range, calibrate the sensor for the potting mix, and place it at root depth.</p>
+
+<p>I plan to water on a schedule and record how much tap water I give each plant. If the soil dries out too soon, I’ll give that plant a little more water next time. If the extra water drains out the bottom and the soil dries out just as soon, I’ll try watering more often.</p>
+
+<h2 id="temperature-sensor-measurements">Temperature sensor measurements</h2>
+
+<p>All five waterproof probes will go into the same container of cool water so I can compare their readings as the water warms to room temperature.</p>
+
+<p>In each pot, the temperature probe will sit beside the moisture sensor at the same depth. I want to see whether the soil in that pot dries faster on days when the soil is warmer.</p>
+
+<h2 id="preserving-battery-life">Preserving battery life</h2>
+
+<p>I want two AA batteries to last a year. Every six hours, the boards will wake together, exchange readings and receipts, and get their next wake-up time from the Mac.</p>
+
+<p>One minute per session adds up to four minutes a day. Assuming a battery capacity of 2,000 milliamp-hours and an average draw of 100 milliamps while awake, I get about ten months. That leaves out the current the board draws while asleep.</p>
+
+<p>On the bench, I’ll measure that current at the batteries. The time between wake-up and the last receipt will tell me how much of that minute I can save.</p>
+
+<h2 id="predicting-the-next-watering">Predicting the next watering</h2>
+
+<p>My simplest forecast assumes the soil will lose as much moisture today as it did yesterday. A machine learning model will have each pot’s history of soil moisture, temperature, and watering to draw on.</p>
+
+<p>Each morning, I’ll use both methods to predict which pots will fall below the preferred moisture range before the next watering. The sensor readings will let me count how often each method overlooks a dry pot or calls for water too soon.</p>
+
+<p>For the orchard, I’ll add the weather forecast. If rain is due this evening, I want to know whether the soil will stay moist enough until then.</p>
+
+<h2 id="setting-the-drip-irrigation-timer">Setting the drip irrigation timer</h2>
+
+<p>Once I decide when to water, I need to convert the amount of water into minutes on the timer.</p>
+
+<p>Suppose half a cup kept the soil within the preferred range until the next watering. I’ll put a measuring cup under the dripper and time how long it takes to deliver half a cup. If it takes five minutes, that’s where I’ll set the timer.</p>
+
+<p>A rise in moisture at root depth will tell me when the water reaches the probe. The readings that follow will tell me how long the soil stayed moist.</p>
+
+<h2 id="breadboard-design">Breadboard design</h2>
+
+<p>On the breadboard, a Seeed Studio XIAO ESP32-C3 reads both probes. A transistor lets the board switch off the moisture sensor between readings. An ESP32-S3 connected to my Mac Studio by USB serves as the receiver.</p>
+
+<p>This is the circuit I plan to test with a bench power supply.</p>
+
+<p><img src="/assets/permaculture/soil-sensor-breadboard.webp" alt="Breadboard wiring of the soil moisture and temperature sensor" /></p>
+
+<h2 id="component-list">Component list</h2>
+
+<ul>
+  <li>Seeed Studio XIAO ESP32-C3 microcontroller board (Amazon.com).</li>
+  <li>Ten DIYmall V1.2 capacitive soil moisture sensors for $14 (Amazon.com).</li>
+  <li>Five DROK DS18B20 waterproof temperature probes with 4.7 kΩ resistors for $12 (Amazon.com).</li>
+  <li>One hundred Bridgold AO3401 P-channel MOSFETs for $8 (Amazon.com).</li>
+  <li>Three 100 kΩ resistors.</li>
+  <li>One 100 nF capacitor.</li>
+  <li>One 1N5819 Schottky diode.</li>
+  <li>One SOT-23 breadboard adapter with header pins for the AO3401.</li>
+  <li>A solderless breadboard and jumper wires.</li>
+  <li>A 5 V bench power supply.</li>
+  <li>One ESP32-S3 development board and a USB data cable.</li>
+  <li>Two AA batteries per outdoor sensor.</li>
+  <li>One dual AA battery holder per outdoor sensor.</li>
+  <li>One low-power voltage converter per outdoor sensor.</li>
+  <li>One weather-resistant enclosure per outdoor sensor.</li>
+</ul>
+</div>
+  <footer class="quiet">© 2026 Uki D. Lucas<span aria-hidden="true">|</span><a href="/contact/">Contact us and Subscribe</a></footer>
+
+</main>
+<script src="/assets/js/fog.js" defer></script>
+
+</body>
+</html>

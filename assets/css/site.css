@@ -86,3 +86,6 @@ footer a { text-decoration: none; }
   .sheet, .article { margin-top: clamp(2rem, calc(64vh - 9rem), 48vh); padding: clamp(8rem, 30vh, 11rem) 1.4rem 0; }
   .inner .bar { flex-direction: column; align-items: center; }
 }
+
+/* Pictures inside a post never overflow the page (Permaculture diagrams, December 20, 2026). */
+.body img { max-width: 100%; height: auto; display: block; margin: 1.5rem auto; border-radius: 4px; }
