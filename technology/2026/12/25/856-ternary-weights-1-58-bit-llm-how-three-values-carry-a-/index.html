@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  if (/(^|\.)aiautonomousrobotics\.com$/.test(location.hostname)) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6HL3PP8XT1';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6HL3PP8XT1');
+  }
+</script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=d3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=d3">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=d3">
+  <title>Episode 856. Ternary Weights (1.58-Bit LLM), How Three Values Carry a Language Model | AI Autonomous Robotics</title>
+  <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261225204759">
+</head>
+<body class="inner">
+<div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
+<header class="bar">
+  <a class="home quiet" href="/">AI, Automation and Robotics for your permaculture orchards</a>
+  <nav class="sections" aria-label="Sections">
+  <a href="/permaculture/">Permaculture</a><span aria-hidden="true">|</span>
+  <a href="/news/">Daily News</a><span aria-hidden="true">|</span>
+  <a href="/technology/">Technology</a>
+</nav>
+
+</header>
+<main class="sheet article">
+  
+  <h1>Episode 856. Ternary Weights (1.58-Bit LLM), How Three Values Carry a Language Model</h1>
+  
+  <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/oInuj8-HKV0" title="856 Ternary Weights (1.58-Bit LLM), How Three Values Carry a Language Model" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=oInuj8-HKV0&amp;list=PLW94WdeLNJSg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
+  
+  <div class="body">
+<p>A 1.58-bit language model stores most of its weights as one of only three values, minus one, zero or plus one, so each of these weights occupies about 1.6 bits where 16 bits are common. A weight that has one of these three values is called a ternary weight.</p>
+
+<p>This lesson of the AI Autonomous Robotics course explains how a neuron calculates with ternary weights, how five ternary weights fit in one byte, why a trained model cannot be rounded to three values, how quantization-aware training corrects a latent weight through the straight-through estimator, what a computer gains in memory and speed, and which checks come before a design depends on such a model. The examples are BitNet b1.58, the Microsoft model of 2 billion ternary weights, and Loyal 6GB.</p>
+
+<p>Watch first (prerequisites):<br />
+805 Backpropagation <a href="https://youtu.be/NFTLPXT2l4A">https://youtu.be/NFTLPXT2l4A</a></p>
+
+<p>Chapters<br />
+0:00 Introduction<br />
+0:45 How many bits does a ternary weight need?<br />
+1:46 How does a neuron calculate with ternary weights?<br />
+3:10 How is a weight converted to a ternary weight?<br />
+4:30 Why does rounding a trained model to ternary weights fail?<br />
+5:46 How is a model trained with ternary weights?<br />
+7:35 What does a computer gain from ternary weights?<br />
+9:12 How much quality do ternary weights lose?<br />
+11:07 What did we cover?</p>
+
+<p>Sources<br />
+• The Era of 1-bit LLMs, BitNet b1.58, Ma and others, 2024: <a href="https://arxiv.org/abs/2402.17764">https://arxiv.org/abs/2402.17764</a><br />
+• Training Tips, Code and FAQ, Microsoft: <a href="https://github.com/microsoft/unilm/blob/master/bitnet/The-Era-of-1-bit-LLMs__Training_Tips_Code_FAQ.pdf">https://github.com/microsoft/unilm/blob/master/bitnet/The-Era-of-1-bit-LLMs__Training_Tips_Code_FAQ.pdf</a><br />
+• BitNet b1.58 2B4T Technical Report, 2025: <a href="https://arxiv.org/abs/2504.12285">https://arxiv.org/abs/2504.12285</a><br />
+• bitnet.cpp: <a href="https://github.com/microsoft/BitNet">https://github.com/microsoft/BitNet</a><br />
+• PT2-LLM, post-training ternarization, 2025: <a href="https://arxiv.org/abs/2510.03267">https://arxiv.org/abs/2510.03267</a><br />
+• Loyal 6GB model card, December 2026: <a href="https://huggingface.co/LoyalAI/loyal-6gb">https://huggingface.co/LoyalAI/loyal-6gb</a></p>
+
+</div>
+  <footer class="quiet">© 2026 Uki D. Lucas<span aria-hidden="true">|</span><a href="/contact/">Contact us and Subscribe</a></footer>
+
+</main>
+<script src="/assets/js/fog.js" defer></script>
+
+</body>
+</html>

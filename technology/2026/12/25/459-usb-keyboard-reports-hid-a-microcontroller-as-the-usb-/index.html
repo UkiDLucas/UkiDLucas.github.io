@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  if (/(^|\.)aiautonomousrobotics\.com$/.test(location.hostname)) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6HL3PP8XT1';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6HL3PP8XT1');
+  }
+</script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=d3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=d3">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=d3">
+  <title>Episode 459. USB Keyboard Reports (HID), a Microcontroller as the USB Host | AI Autonomous Robotics</title>
+  <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261225204759">
+</head>
+<body class="inner">
+<div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
+<header class="bar">
+  <a class="home quiet" href="/">AI, Automation and Robotics for your permaculture orchards</a>
+  <nav class="sections" aria-label="Sections">
+  <a href="/permaculture/">Permaculture</a><span aria-hidden="true">|</span>
+  <a href="/news/">Daily News</a><span aria-hidden="true">|</span>
+  <a href="/technology/">Technology</a>
+</nav>
+
+</header>
+<main class="sheet article">
+  
+  <h1>Episode 459. USB Keyboard Reports (HID), a Microcontroller as the USB Host</h1>
+  
+  <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/ZUbM7B1sOxs" title="459 USB Keyboard Reports (HID), a Microcontroller as the USB Host" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=ZUbM7B1sOxs&amp;list=PLW94WdeLNJSg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
+  
+  <div class="body">
+<p>A USB keyboard never sends a letter. When a key is pressed or released, the keyboard answers the next request of the USB host with a short list of the keys that are pressed at that moment. This list is called a report.</p>
+
+<p>This lesson of the AI Autonomous Robotics course explains what a USB host does, how it identifies a keyboard from its descriptors, what the 8 bytes of a boot protocol report contain, why a key code names a position and not a character, what a microcontroller such as the RP2350 needs to act as a USB host, and how the same report travels to a computer over Bluetooth Low Energy in the profile HID over GATT. The example is a gaming keyboard made wireless with a Raspberry Pi Pico 2 W.</p>
+
+<p>Chapters<br />
+0:00 Introduction<br />
+0:49 What does a USB host do?<br />
+1:54 How does the USB host identify a keyboard?<br />
+3:21 What does a keyboard report contain?<br />
+5:44 What does a microcontroller need as a USB host?<br />
+8:14 How does a report travel over Bluetooth Low Energy?<br />
+10:20 Which other HID devices can a microcontroller read?<br />
+10:58 What did we cover?</p>
+
+<p>Sources<br />
+• Device Class Definition for Human Interface Devices (HID) 1.11, USB Implementers Forum: <a href="https://www.usb.org/sites/default/files/hid1_11.pdf">https://www.usb.org/sites/default/files/hid1_11.pdf</a><br />
+• HID Usage Tables 1.5: <a href="https://usb.org/sites/default/files/hut1_5.pdf">https://usb.org/sites/default/files/hut1_5.pdf</a><br />
+• USB in a NutShell, Beyond Logic: <a href="https://www.beyondlogic.org/usbnutshell/usb1.shtml">https://www.beyondlogic.org/usbnutshell/usb1.shtml</a><br />
+• RP2350 datasheet: <a href="https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf">https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf</a><br />
+• Raspberry Pi Pico 2 W datasheet: <a href="https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf">https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf</a><br />
+• TinyUSB: <a href="https://github.com/hathach/tinyusb">https://github.com/hathach/tinyusb</a><br />
+• Go Wireless Without Switching Keyboards, Hackster, December 2026: <a href="https://www.hackster.io/news/go-wireless-without-switching-keyboards-70620582f745">https://www.hackster.io/news/go-wireless-without-switching-keyboards-70620582f745</a></p>
+
+</div>
+  <footer class="quiet">© 2026 Uki D. Lucas<span aria-hidden="true">|</span><a href="/contact/">Contact us and Subscribe</a></footer>
+
+</main>
+<script src="/assets/js/fog.js" defer></script>
+
+</body>
+</html>
