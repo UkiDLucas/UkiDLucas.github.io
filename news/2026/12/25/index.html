@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  if (/(^|\.)aiautonomousrobotics\.com$/.test(location.hostname)) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6HL3PP8XT1';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6HL3PP8XT1');
+  }
+</script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=d3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=d3">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=d3">
+  <title>Daily News, December 25, 2026 | AI Autonomous Robotics</title>
+  <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261225205339">
+</head>
+<body class="inner">
+<div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
+<header class="bar">
+  <a class="home quiet" href="/">AI, Automation and Robotics for your permaculture orchards</a>
+  <nav class="sections" aria-label="Sections">
+  <a href="/permaculture/">Permaculture</a><span aria-hidden="true">|</span>
+  <a href="/news/">Daily News</a><span aria-hidden="true">|</span>
+  <a href="/technology/">Technology</a>
+</nav>
+
+</header>
+<main class="sheet article">
+  <p class="date">December 25, 2026</p>
+  <h1>Daily News, December 25, 2026</h1>
+  
+  <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/ZUbM7B1sOxs" title="Daily News, December 25, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=ZUbM7B1sOxs&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
+  
+  <div class="body">
+<p>Miloš Rašić of element14 makes a wired Logitech keyboard wireless with a Raspberry Pi Pico 2 W, without opening it. Robot makers Apptronik and Walden Robotics sell humanoids on wheels, because a fall decides the strength, the price and the approval of a walking robot. Loyal AI fits a language model of 27 billion parameters into a 6 GB file by giving each parameter only three values. Norwegian company Saga Robotics ends the season with more than 200 Thorvald robots that treat strawberries and grapevines with ultraviolet light at night. The European Union pays for two vessels without a crew, Euroguard and the hydrofoil ARROW. And the American rule for drone flights beyond visual line of sight, Part 108, leaves White House review.</p>
+
+<ul>
+  <li>0:00 Miloš Rašić of element14 makes a wired Logitech keyboard wireless with a Raspberry Pi Pico 2 W as a USB host</li>
+  <li>3:11 Robot makers Apptronik and Walden Robotics sell humanoids on a wheeled base, and IEEE Spectrum gives three reasons</li>
+  <li>5:41 Loyal AI fits a language model of 27 billion parameters into a 6 GB file with three values for each parameter</li>
+  <li>8:02 Norwegian company Saga Robotics runs more than 200 Thorvald robots that treat strawberries and grapevines with ultraviolet light at night</li>
+  <li>10:24 The European Union pays for two vessels without a crew, the 335-ton Euroguard and the 12 m hydrofoil ARROW</li>
+  <li>12:16 The FAA rule for drone flights beyond visual line of sight, Part 108, leaves White House review</li>
+</ul>
+
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Friday, December 25, 2026.</p>
+
+<p>The first story is for makers, and it is about a wired keyboard that became wireless. This story is included because the method works on any device with a USB plug, and the device is never opened. The site Hackster reported the project on December 19, so it is not new this week. The builder is Miloš Rašić, who makes videos for the electronics community element14.</p>
+
+<p>Rašić owns a Logitech G513 keyboard and wanted to remove its cable. He did not rewire the keys. He connected the cable of the keyboard to a Raspberry Pi Pico 2 board, in its wireless version. The microcontroller of this board, the RP2350, can act as a USB host. A USB host is the side that a keyboard normally reports to, which is the computer. So the keyboard sends its key reports to the Pico. The Pico sends the same reports to the real computer over Bluetooth Low Energy.</p>
+
+<p>The Pico is placed in a printed case along the top edge of the keyboard. The case is about 440 mm long and was printed in three sections. It also holds eight extra keys, two rotary knobs and a small color display. The program is written in C. The Pico serves a web page where the user changes key assignments, records macros and pairs up to eight computers.</p>
+
+<p>Power was the hard part. With its lights at full brightness, the keyboard draws up to 400 mA at 5 V, which is 2 W. The battery is a lithium polymer cell of 600 mAh. A boost converter raises the voltage of the cell to 5 V. A transistor switch lets the Pico cut the power of the keyboard when nobody types.</p>
+
+<p>The article gives no battery life, and the builder says the power management is not finished. A short estimate shows why. A cell of 600 mAh at 3.7 V stores about 2.2 Wh. At 2 W, this cell lasts about one hour. This estimate is ours and not the builder’s. With the lights off, the keyboard draws much less. The source code, the case models and the circuit are published.</p>
+
+<p>The engineer’s lesson is that an old device can receive a new interface from the outside. A small board that acts as a USB host can read a scale, a barcode reader or a weather station in a workshop, a farm or a greenhouse, and send the data by radio. The power budget is calculated first, because the battery decides whether the idea works.</p>
+
+<hr />
+
+<p>The second story is about humanoid robots that use wheels in place of legs. This story matters because it shows what keeps walking robots behind fences in factories today. On December 24, the magazine IEEE Spectrum reported that two American robot makers now sell a humanoid upper body on a wheeled base. Yesterday’s episode described one of them, Walden Robotics. Today’s report adds the second company and the reasons.</p>
+
+<p>The second company is Apptronik, from Austin, Texas. Apptronik has built walking humanoids since 2016. Its newest robot, Apollo 2, can be ordered with legs or with a wheeled base. Its chief technology officer, Nick Paine, says that most customers do not ask for legs today.</p>
+
+<p>The report gives three reasons. The first reason is energy. Legs use power only to keep the robot upright, and wheels use no power when the robot stands. The second reason is the fall. Russ Tedrake, who leads Walden Robotics, says that the fall decides the strength of every part of a walking robot. The parts meet forces in a fall that they never meet in normal work. The third reason is the safety approval. Factories already have accepted safety rules for wheeled mobile robots. A wheeled humanoid can use these rules. A walking humanoid cannot.</p>
+
+<p>The standard for walking robots is still being written. Its number is ISO 25785-1, and the magazine does not expect the final text before 2028.</p>
+
+<p>Legs keep their place. Wheels stop at stairs, and also at cables, floor mats and the seams of a concrete floor. Both companies say that legs remain the long-term goal.</p>
+
+<p>The engineer’s lesson is to count the cost of the worst event. One rare event, the fall, decides the mass, the price and the approval of the whole machine. A builder who removes this event can use lighter parts and existing rules. A robot for an orchard meets the same choice between wheels, tracks and legs.</p>
+
+<hr />
+
+<p>The third story is about a large language model in a small file. This story is included because the memory of a computer limits which model can run at home. On December 16, the company Loyal AI published a model called Loyal 6GB on the site Hugging Face. The weekly review of the site ToolHalla described it on December 18.</p>
+
+<p>Loyal 6GB is a compressed copy of Qwen 3.8, an open model from Alibaba. The copied version has about 27 billion parameters. A parameter is one number that the model learned. Normally each parameter is stored in 16 bits, and the model then needs about 54 GB. In Loyal 6GB, each parameter can have only three values: minus one, zero or plus one. This method is called ternary quantization. Three values need about 1.6 bits. So 27 billion parameters fit in a file of 6.16 GB. A laptop with 16 GB of memory can hold this file.</p>
+
+<p>The limits are clear. The published test scores come from Loyal AI alone. The reviewers did not find a comparison with the original model, so the loss of quality is unknown. The company calls the file a first checkpoint, and the training continues. The file also does not load in the standard version of llama.cpp, the common program for local models. A user must build a changed version from the instructions of the company. The license is Apache 2.0, which permits commercial use.</p>
+
+<p>The engineer’s lesson is that the number of parameters does not give the size of a model in memory. The size is the number of parameters multiplied by the bits for each parameter. Before a builder designs around a compressed model, two checks are needed. The first check is whether a common program can load the file. The second check is a test of the model on the builder’s own task.</p>
+
+<hr />
+
+<p>The fourth story is about robots that treat strawberries and grapevines with light. This story matters because the method replaces part of the chemical spraying on a fruit farm, and it comes with six seasons of results. The Norwegian company Saga Robotics builds a robot called Thorvald. The trade site Fruitnet reported the company’s summary of the 2026 season. All figures are the company’s own.</p>
+
+<p>Thorvald drives along the rows at night and shines ultraviolet light, of the type called UV-C, on the plants. UV-C light damages the genetic material of powdery mildew, a fungus that covers leaves and fruit. In daylight, the fungus can repair this damage. In the dark, it cannot. So a low dose at night is enough, and the plant is not harmed. The method rests on research at Cornell University.</p>
+
+<p>More than 200 Thorvald robots worked in the United Kingdom and the United States this season. They treated about 30 percent of the British strawberries that grow on raised tables. In California, they treated about 1,000 hectares of vineyards. The robots drove nearly 250,000 km without a driver. Saga states that they were available for work 97 percent of the time.</p>
+
+<p>One grower gives a result. The Summer Berry Company treats 40 hectares with Thorvald. It reports 38 percent less synthetic pesticide and 55 percent fewer spraying passes. For 2027, Saga plans to add a second job to the robot, the release of useful insects against pests.</p>
+
+<p>The summary gives no price, and no independent group measured the figures.</p>
+
+<p>The engineer’s lesson is that a robot can carry a treatment in place of a tool. A lamp has no moving parts, it touches nothing, and its dose is set by the driving speed. UV-C light also injures eyes and skin. The night schedule protects people as well as it stops the fungus.</p>
+
+<hr />
+
+<p>The fifth story is about two European vessels without a crew. This story is included because both designs show how a robot at sea is built for long missions. The site USNI News reported on December 24 on programs paid by the defense fund of the European Union.</p>
+
+<p>The first vessel is Euroguard. Estonia leads this program, and ten countries have worked on it since 2023. The budget is 95 million euros. The Estonian shipyard Baltic Workboats launched a test vessel of 335 tons in November. According to the shipyard, it can stay at sea for 10 days and travel about 3,700 km. Its tasks are changed by exchanging equipment modules on a common hull.</p>
+
+<p>The second vessel is ARROW, led by France. It is 12 m long and rides on hydrofoils. A hydrofoil is a wing under the water. At speed, the wing lifts the hull out of the water, so the drag falls and the vessel uses less fuel. ARROW has hybrid propulsion for nearly silent travel. It is designed to work 370 to 740 km from a ship or a base.</p>
+
+<p>Both vessels are prototypes. No country has ordered a series.</p>
+
+<p>The engineer’s lesson is the common platform with exchangeable modules. The hull, the engine and the navigation are designed once. The payload changes with the job. A small farm rover follows the same rule when one chassis carries a mower in May and a sprayer in June.</p>
+
+<hr />
+
+<p>The sixth story is about the American rule for drone flights beyond visual line of sight. This story matters because such flights now need an individual permission, and a farm, an orchard or a power line is often longer than the pilot can see. The site DroneLife reported on December 24 that the rule has left White House review.</p>
+
+<p>The rule is called Part 108, and the Federal Aviation Administration wrote it. The White House Office of Information and Regulatory Affairs received the final text on July 10. The office closed its review on December 22. The record says “Consistent with Change,” which means that the text was changed during the review. The record does not name the changes.</p>
+
+<p>The rule is not in force. It must first be published in the Federal Register, and no date is given. The deadline that Congress had set for publication passed on December 7. Until publication, the current rules and the individual permissions remain.</p>
+
+<p>The engineer’s lesson is to design for the coming rule and to fly by the current one. The proposal asked for defined aircraft, trained operators and automatic systems that keep drones apart. A builder can prepare these parts now. The final numbers will be known on the day of publication.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+  <li>
+    <p>Hackster, Go Wireless Without Switching Keyboards:</p>
+
+    <p><a href="https://www.hackster.io/news/go-wireless-without-switching-keyboards-70620582f745">https://www.hackster.io/news/go-wireless-without-switching-keyboards-70620582f745</a></p>
+  </li>
+  <li>
+    <p>IEEE Spectrum, Humanoid Robots Take a Step Back From Legs:</p>
+
+    <p><a href="https://spectrum.ieee.org/wheeled-humanoid-robot">https://spectrum.ieee.org/wheeled-humanoid-robot</a></p>
+  </li>
+  <li>
+    <p>ToolHalla, This Week in Local AI, December 12 to 18, 2026:</p>
+
+    <p><a href="https://toolhalla.ai/blog/this-week-in-local-ai-2026-12-18">https://toolhalla.ai/blog/this-week-in-local-ai-2026-12-18</a></p>
+  </li>
+  <li>
+    <p>Fruitnet, Saga Robotics closes 2026 season with 200 Thorvald robots:</p>
+
+    <p><a href="https://www.fruitnet.com/fresh-produce-journal/saga-robotics-reflects-on-positive-2026/273577.article">https://www.fruitnet.com/fresh-produce-journal/saga-robotics-reflects-on-positive-2026/273577.article</a></p>
+  </li>
+  <li>
+    <p>USNI News, EU Funds Continental Development for Corvettes, Unmanned Surface Vessels:</p>
+
+    <p><a href="https://news.usni.org/2026/12/24/eu-funds-continental-development-for-corvettes-unmanned-surface-vessels">https://news.usni.org/2026/12/24/eu-funds-continental-development-for-corvettes-unmanned-surface-vessels</a></p>
+  </li>
+  <li>
+    <p>DroneLife, Part 108 Clears White House Review:</p>
+
+    <p><a href="https://dronelife.com/2026/12/24/faa-part-108-bvlos-white-house-review/">https://dronelife.com/2026/12/24/faa-part-108-bvlos-white-house-review/</a></p>
+  </li>
+</ul>
+
+</div>
+  <footer class="quiet">© 2026 Uki D. Lucas<span aria-hidden="true">|</span><a href="/contact/">Contact us and Subscribe</a></footer>
+
+</main>
+<script src="/assets/js/fog.js" defer></script>
+
+</body>
+</html>
