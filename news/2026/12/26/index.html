@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  if (/(^|\.)aiautonomousrobotics\.com$/.test(location.hostname)) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6HL3PP8XT1';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6HL3PP8XT1');
+  }
+</script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=d3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png?v=d3">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=d3">
+  <title>Daily News, December 26, 2026 | AI Autonomous Robotics</title>
+  <meta name="description" content="AI, Automation and Robotics for your permaculture orchards">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261227084848">
+</head>
+<body class="inner">
+<div class="painting" role="img" aria-label="Pieszczocha and Waluta in the orchard meadow"></div>
+<header class="bar">
+  <a class="home quiet" href="/">AI, Automation and Robotics for your permaculture orchards</a>
+  <nav class="sections" aria-label="Sections">
+  <a href="/permaculture/">Permaculture</a><span aria-hidden="true">|</span>
+  <a href="/news/">Daily News</a><span aria-hidden="true">|</span>
+  <a href="/technology/">Technology</a>
+</nav>
+
+</header>
+<main class="sheet article">
+  <p class="date">December 26, 2026</p>
+  <h1>Daily News, December 26, 2026</h1>
+  
+  <div class="video wide"><iframe src="https://www.youtube-nocookie.com/embed/yI7TKXfA2x8" title="Daily News, December 26, 2026" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  <p class="cta"><a class="youtube" href="https://www.youtube.com/watch?v=yI7TKXfA2x8&amp;list=PLaOMGNwNLqAg"><span aria-hidden="true">▶</span> Open video on YouTube and Subscribe</a></p>
+  
+  <div class="body">
+<p>Anders Nielsen puts a 41-cent Arm chip on an Arduino Uno board and shows how to protect USB from 5 V. Positronic measures what a robot loses while its model thinks. Martac plans a drone boat that refuels other drone boats. A Beihang University robot picks 82 tomatoes of 100. The small model MiniCPM5-2B shows why context needs its own memory. And an Aging Cell study links the loss of oleic acid to the aging of mouse ovaries.</p>
+
+<ul>
+  <li>0:00 Anders Nielsen builds the MicroPetal Uno with a 41-cent Arm chip and protects its USB data wires from 5 V</li>
+  <li>2:51 Positronic measures what a robot loses while its model thinks, on a simulator that keeps the clock running</li>
+  <li>5:49 American boat builder Martac plans a 28 m boat without a crew that can refuel other boats at sea</li>
+  <li>7:22 Beihang University robot picks 82 of 100 tomatoes by choosing an approach its arm can follow</li>
+  <li>9:21 OpenBMB’s MiniCPM5-2B fits in a 1.56 GB file, but its full context needs far more memory</li>
+  <li>11:36 Aging Cell study links the loss of oleic acid to the aging of mouse ovaries</li>
+</ul>
+
+<h2 id="transcript">Transcript</h2>
+
+<p>Daily Robotics and AI News for Saturday, December 26, 2026.</p>
+
+<p>The first story is for makers, and it is about a new microcontroller on an old board shape. This story is included because it shows a hardware problem that appears when a 5 V chip meets USB. The site Hackster reported it on December 24. The builder is Anders Nielsen, who designs open hardware.</p>
+
+<p>The Arduino Uno is still a common board, and many add-on boards, called shields, fit on it. The classic Uno uses the ATmega328P microcontroller, which is old and slow by current standards. Nielsen built the MicroPetal Uno, a board of the same shape with a faster chip. The chip is the PY32F071 from the Chinese company Puya. It has an Arm Cortex-M0+ processor core, it costs about 41 cents, and it can run at 5 V. So the old 5 V shields still fit.</p>
+
+<p>The chip also has a USB loader, so a program is sent to the board over a USB cable without a second chip. The problem appeared there. USB supplies power at 5 V, but its two data wires work at 3.3 V. With the chip running at 5 V, Nielsen measured 4.9 V on one data wire. His Mac accepted this voltage, and an older USB hub did not.</p>
+
+<p>Nielsen added pairs of Schottky diodes and two 68 Ω resistors. The resistor limits the current, and the diode conducts the extra voltage into the 3.3 V supply. This creates a second effect. The current that passes through the diodes raises the voltage of the 3.3 V supply. So Nielsen added a small load that consumes this current. He also added protection against static electricity and a 500 mA fuse.</p>
+
+<p>In his test, the new board read a memory chip of 64 KB in 1.73 seconds. A copy of the classic Uno needed 10.3 seconds. The design files and the code are public.</p>
+
+<p>The engineer’s lesson is that a protection diode sends the extra current somewhere. A common voltage regulator can supply current, but it cannot take current back. The designer must give that current a path, or the supply voltage rises.</p>
+
+<hr />
+
+<p>The second story is about what a robot loses while its model thinks. This story matters because a robot test in a computer can give a model a high score that the real machine never reaches. The company Positronic tests robot models. It published this study on November 17, so it is not new. Its paper on the test method followed on December 10.</p>
+
+<p>In most robot simulators, the simulated world stops while the model calculates the next moves. On a real robot, the clock keeps running and the arm holds still. Positronic ran seven models on 120 household tasks in a simulator from NVIDIA, first with a stopped clock and then with a running clock.</p>
+
+<p>The models need between 0.2 and 1.5 seconds for each plan. One of the slower robot models, NVIDIA Cosmos3 Nano, kept the arm waiting for 40 percent of each attempt. Its success rate fell from 34 percent to 26 percent. The fast models changed very little.</p>
+
+<p>The extreme case was GPT-6 Astra from OpenAI, a general model that was controlling the arm by itself. With the clock stopped, it had the best score, about 49 percent. With the clock running, it succeeded in less than 1 percent of the attempts.</p>
+
+<p>A second test compared a robot that stops to think with a robot that moves slowly without stopping. Both had the same average speed, and both succeeded about half the time. The company states the limit of this result. Nothing in the simulated scene moves by itself. On a conveyor, or near a person, a pause would probably cost more.</p>
+
+<p>The company also tests on real robot arms. Its paper reports 3,800 real trials on 289 tasks. A human operating the arm from a distance completed 95.6 percent. On tasks with several steps, no autonomous model passed 37 percent. These are the figures of a company that sells this testing.</p>
+
+<p>For the holidays, the same company gave five models nine holiday chores on a real arm. Every model could put objects into a basket. For one ornament on the tree, the whole tree came down three times.</p>
+
+<p>The engineer’s lesson is that calculation time is part of the control loop. A benchmark has to run the clock, and a slow model needs a fast controller below it, which keeps reacting while the model plans.</p>
+
+<hr />
+
+<p>The third story is about a boat without a crew that will refuel other boats without a crew. This story is included because fuel limits how long any robot at sea can work. The news site Defense One reported on December 26 on the American company Martac, which builds uncrewed boats.</p>
+
+<p>Martac plans to show a boat about 28 m long by the summer of 2027. It will be the largest boat of the company. Today its boats measure from about 3.7 m to about 12 m.</p>
+
+<p>One of its planned jobs is refueling at sea. The company tested this job earlier in 2026 with the United States Navy. A stand-in boat supplied fuel to a Martac boat called Devil Ray T38, without a crew doing the work. The new boat is meant to be the final form of this tanker.</p>
+
+<p>Martac also plans to improve its control software. It wants to build training simulations where a customer runs a mission on a laptop. The boat does not exist yet, and the article gives no range, price or fuel capacity.</p>
+
+<p>The engineer’s lesson is that a service robot can extend a working robot more cheaply than a larger tank. The same rule holds on a farm, where a charging cart can bring energy to a mower in the field.</p>
+
+<hr />
+
+<p>The fourth story is about a robot that picks tomatoes in a greenhouse. This story matters because picking is still mostly hand work, and leaves and stems block the way to the fruit. Researchers at Beihang University in Beijing published their method in the journal Robot Learning on November 27. The site Scientific Inquirer reported it on December 23.</p>
+
+<p>A camera on the wrist of the robot arm measures distance, and a small vision model finds each ripe tomato in three dimensions. The model learned from 1,310 greenhouse pictures with 8,898 marked tomatoes.</p>
+
+<p>The robot then chooses how to approach the fruit. It considers seven directions: forward, left, right and four diagonals. It does not try to name each obstacle as a leaf or a stem. It only counts how many measured points fill the path in each direction. Then it checks whether the arm can reach the fruit from that side without awkward joint positions. This choice takes under 9 thousandths of a second.</p>
+
+<p>In a commercial greenhouse in Beijing, the robot tried 100 harvests in a row and picked 82 tomatoes. Each pick took about 2.7 seconds after the robot had found the fruit. Four of the picked tomatoes showed damage one day later. The tests covered a limited set of plants, and the team plans to test more varieties.</p>
+
+<p>The engineer’s lesson is that the most open path is not always a path the arm can follow. A planner has to check the space around the fruit and the joints of the arm together. A simple count of points can be enough, and it is easy to repair in the field.</p>
+
+<hr />
+
+<p>The fifth story is about a small language model, and about the memory it needs beyond its file. This story is included because a small model can run on a laptop or a small computer beside a machine, without the Internet. The model is called MiniCPM5-2B, and it comes from the Chinese group OpenBMB. It is not new this week, because its page on the site Hugging Face was opened in September.</p>
+
+<p>The model has about 2.5 billion parameters. A parameter is one number that the model learned. Its license is Apache 2.0, which permits commercial use. It runs in the common programs for local models, such as llama.cpp and Ollama. A compressed file of it, with about 4 bits for each parameter, takes 1.56 GB. OpenBMB also published the data used to train it.</p>
+
+<p>The model can read 131,072 tokens at once. A token is a word or a part of a word. OpenBMB reports an average test score of 53.9, against 51.1 for Qwen 3.5 with 4 billion parameters. These scores are the maker’s own.</p>
+
+<p>The limit is memory. While the model reads, it keeps a record of every token. This record is called the key-value cache. Our calculation from the published settings gives about 43 KB for each token, when each number is stored in 16 bits. For the full 131,072 tokens, the cache alone needs about 5.6 GB. That is more than three times the size of the compressed file.</p>
+
+<p>The engineer’s lesson is to budget memory for two things: the model and its context. A small board can hold the file and still fail on a long document. The builder sets the context length to what the task needs.</p>
+
+<hr />
+
+<p>The sixth story is about a fat molecule and the aging of the ovaries. This story matters because the ovaries age earlier than most organs, and their aging affects the health of women for decades. The journal Aging Cell published the study online on December 25.</p>
+
+<p>The researchers compared the fats in the ovaries of young mice, 3 months old, with those of mice 9 months old. One of the fats that dropped the most was oleic acid, which is also the main fat of olive oil. The cells that surround each egg made less of an enzyme called SCD1, which produces oleic acid.</p>
+
+<p>Without enough oleic acid, a control protein called PPAR gamma no longer reached the nucleus of these cells. The cells then started a form of cell death that causes inflammation, called pyroptosis. When the mice received oleic acid in their food, the reserve of egg follicles recovered and fertility improved.</p>
+
+<p>This is a result in mice. It gives no dose for people, and it does not show that olive oil protects human fertility.</p>
+
+<p>The engineer’s lesson is about reading any result. A cause shown in one animal is a lead, and it needs its own test in the next system. The same holds for a robot model that succeeds in one simulator.</p>
+
+<hr />
+
+<p>Please consider liking, sharing and subscribing to receive the next Daily Robotics and AI News.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+  <li>
+    <p>Hackster, Building a Better Uno:</p>
+
+    <p><a href="https://www.hackster.io/news/building-a-better-uno-152c1a7b3a7a">https://www.hackster.io/news/building-a-better-uno-152c1a7b3a7a</a></p>
+  </li>
+  <li>
+    <p>Positronic, What Does a Robot Lose While It Thinks:</p>
+
+    <p><a href="https://positronic.ro/what-a-robot-loses-while-it-thinks">https://positronic.ro/what-a-robot-loses-while-it-thinks</a></p>
+  </li>
+  <li>
+    <p>arXiv, PhAIL: Real-Robot Policy Benchmarking from First Principles:</p>
+
+    <p><a href="https://arxiv.org/abs/2612.16633">https://arxiv.org/abs/2612.16633</a></p>
+  </li>
+  <li>
+    <p>IEEE Spectrum, Video Friday: Happy Robot Holidays 2026:</p>
+
+    <p><a href="https://spectrum.ieee.org/video-friday-christmas-robot-2026">https://spectrum.ieee.org/video-friday-christmas-robot-2026</a></p>
+  </li>
+  <li>
+    <p>Defense One, Defense Business Brief, MARTAC’s 2027 goals:</p>
+
+    <p><a href="https://www.defenseone.com/business/2026/12/defense-business-brief-martacs-2027-goals-aukus-fast-attack-sub-delays-and-happy-holidays/417986/">https://www.defenseone.com/business/2026/12/defense-business-brief-martacs-2027-goals-aukus-fast-attack-sub-delays-and-happy-holidays/417986/</a></p>
+  </li>
+  <li>
+    <p>Scientific Inquirer, A Tomato-Picking Robot Learns to Choose an Approach It Can Actually Execute:</p>
+
+    <p><a href="https://scientificinquirer.com/2026/12/23/a-tomato-picking-robot-learns-to-choose-an-approach-it-can-actually-execute">https://scientificinquirer.com/2026/12/23/a-tomato-picking-robot-learns-to-choose-an-approach-it-can-actually-execute</a></p>
+  </li>
+  <li>
+    <p>Hugging Face, MiniCPM5-2B model card:</p>
+
+    <p><a href="https://huggingface.co/openbmb/MiniCPM5-2B">https://huggingface.co/openbmb/MiniCPM5-2B</a></p>
+  </li>
+  <li>
+    <p>Aging Cell, Oleic Acid Deficiency Reprograms PPARγ Signaling to Drive Ovarian Aging:</p>
+
+    <p><a href="https://onlinelibrary.wiley.com/doi/10.1111/acel.70918">https://onlinelibrary.wiley.com/doi/10.1111/acel.70918</a></p>
+  </li>
+</ul>
+
+</div>
+  <footer class="quiet">© 2026 Uki D. Lucas<span aria-hidden="true">|</span><a href="/contact/">Contact us and Subscribe</a></footer>
+
+</main>
+<script src="/assets/js/fog.js" defer></script>
+
+</body>
+</html>
